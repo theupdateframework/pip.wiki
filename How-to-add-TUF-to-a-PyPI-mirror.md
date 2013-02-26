@@ -1,7 +1,6 @@
 ## Set up PyPI mirror
 
-1. Read [PEP 381](http://www.python.org/dev/peps/pep-0381/).
-2. Set up a PyPI mirror with [pep381client](https://pypi.python.org/pypi/pep381client).
+1. Set up a PyPI mirror with [pep381client](https://pypi.python.org/pypi/pep381client).
  1. `mkdir /home/tuf/pypi-mirror/`
  2. `cd /home/tuf/pypi-mirror/`
  3. `pip install pep381client`
