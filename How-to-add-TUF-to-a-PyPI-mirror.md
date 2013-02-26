@@ -14,6 +14,13 @@
 2. `git clone https://github.com/dachshund/pip.git`
 3. (TODO: set up pip with virtualenv.)
 
+## Install TUF
+
+1. `cd /home/tuf/`
+2. `git clone https://github.com/akonst/tuf.git`
+3. `cd tuf`
+4. `python setup.py install`
+
 ## Set up TUF for PyPI
 
 1. `mkdir /home/tuf/quickstart/`
