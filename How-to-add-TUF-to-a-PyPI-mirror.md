@@ -1,18 +1,25 @@
 ## Set up PyPI mirror
 
-1. Set up a PyPI mirror with [pep381client](https://pypi.python.org/pypi/pep381client).
- 1. `mkdir /home/user/pypi-mirror/`
- 2. `cd /home/user/pypi-mirror/`
- 3. `pip install pep381client`
- 4. `pep381run .`
- 5. At some point, `/home/user/pypi-mirror/web/` should contain what you need to serve your own PyPI mirror over the web.
+- Set up a PyPI mirror with [pep381client](https://pypi.python.org/pypi/pep381client).
+
+```bash
+mkdir /home/user/pypi-mirror/
+cd /home/user/pypi-mirror/
+pip install pep381client
+pep381run .
+```
+
+- At some point, `/home/user/pypi-mirror/web/` should contain what you need to serve your own PyPI mirror over the web.
 
 ## Install TUF
 
-1. `cd /home/user/`
-2. `git clone https://github.com/akonst/tuf.git`
-3. `cd tuf`
-4. `python setup.py install`
+```bash
+cd /home/user/
+git clone https://github.com/akonst/tuf.git
+git branch interposition
+cd tuf
+python setup.py install
+```
 
 ## Set up TUF for PyPI
 
@@ -26,6 +33,9 @@
 
 ## Check out the TUF-enabled pip client
 
-1. `cd /home/user/`
-2. `git clone https://github.com/dachshund/pip.git`
-3. (TODO: set up pip with virtualenv.)
+```bash
+cd /home/user/
+git clone https://github.com/dachshund/pip.git
+```
+
+- (TODO: set up pip with virtualenv.)
