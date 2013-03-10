@@ -13,8 +13,6 @@ For more details, please visit [virtualenv](https://pypi.python.org/pypi/virtual
 
 ## Set up PyPI mirror
 
-- Set up a PyPI mirror with [pep381client](https://pypi.python.org/pypi/pep381client).
-
 ```bash
 $ cd /tmp
 $ mkdir pypi-mirror
@@ -23,7 +21,7 @@ $ pip install pep381client
 $ pep381run .
 ```
 
-- At some point, `/tmp/pypi-mirror/web/` should contain what you need to serve your own PyPI mirror over the web.
+At some point, `/tmp/pypi-mirror/web/` should contain what you need to serve your own PyPI mirror over the web.
 
 ## Install TUF
 
