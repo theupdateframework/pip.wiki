@@ -1,1 +1,2 @@
-Welcome to the pip wiki!
+[pip over TUF](pip-over-TUF)
+[PyPI over TUF](PyPI-over-TUF)
