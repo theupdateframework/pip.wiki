@@ -52,7 +52,7 @@ $ cd /tmp
 $ git clone https://github.com/dachshund/pip.git
 $ cd pip
 $ python setup.py install
-$ pip install Django -v --no-install
+$ pip install Django -v --log pip.log --no-install
 ```
 
 (Note that here we overwrote the virtualenv copy of pip with our modified version of pip.)
