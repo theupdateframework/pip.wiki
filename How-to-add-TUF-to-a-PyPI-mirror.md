@@ -1,5 +1,7 @@
 ## Set up pip + virtualenv
 
+https://pypi.python.org/pypi/virtualenv
+
 ```bash
 $ cd /tmp
 $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-X.X.tar.gz
