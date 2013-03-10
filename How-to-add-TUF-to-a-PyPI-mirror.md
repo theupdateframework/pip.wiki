@@ -1,4 +1,4 @@
-## Set up pip + virtualenv
+## Set up virtualenv
 
 ```bash
 $ cd /tmp
@@ -9,7 +9,7 @@ $ python virtualenv.py --no-site-packages virtualtuf
 $ source virtualtuf/bin/activate
 ```
 
-https://pypi.python.org/pypi/virtualenv
+For more details, please visit [virtualenv](https://pypi.python.org/pypi/virtualenv).
 
 ## Set up PyPI mirror
 
