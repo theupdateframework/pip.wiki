@@ -1,7 +1,5 @@
 ## Set up pip + virtualenv
 
-https://pypi.python.org/pypi/virtualenv
-
 ```bash
 $ cd /tmp
 $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-X.X.tar.gz
@@ -10,6 +8,8 @@ $ cd virtualenv-X.X
 $ python virtualenv.py --no-site-packages virtualtuf
 $ source virtualtuf/bin/activate
 ```
+
+https://pypi.python.org/pypi/virtualenv
 
 ## Set up PyPI mirror
 
@@ -50,6 +50,9 @@ $ python setup.py install
 ```bash
 $ cd /tmp
 $ git clone https://github.com/dachshund/pip.git
+$ cd pip
+$ python setup.py install
+$ pip install Django -v --no-install
 ```
 
-- (TODO: set up pip with virtualenv.)
+(Note that here we overwrote the virtualenv copy of pip with our modified version of pip.)
