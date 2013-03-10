@@ -15,8 +15,8 @@ For more details, please visit [virtualenv](https://pypi.python.org/pypi/virtual
 
 ```bash
 $ cd /tmp
-$ mkdir pypi-mirror
-$ cd pypi-mirror
+$ mkdir mirror
+$ cd mirror
 $ pip install pep381client
 $ pep381run .
 ```
@@ -32,16 +32,6 @@ $ git branch interposition
 $ cd tuf
 $ python setup.py install
 ```
-
-## Set up TUF for PyPI
-
-1. `mkdir /home/user/quickstart/`
-2. `cd /home/user/quickstart/`
-3. Use [quickstart.py](https://github.com/akonst/tuf/blob/master/quickstart.py) to set up three things:
-    1. `/home/user/quickstart/client`: This is the TUF metadata which we will distribute with pip.
-    2. `/home/user/quickstart/keystore`: This is where the root, release, and timestamp role keys will be kept. In a production environment, you *must* secure these keys!
-    3. `/home/user/quickstart/repository`: This is what a TUF-enabled PyPI mirror would actually serve.
-4. (TODO: Target delegation.)
 
 ## Check out the TUF-enabled pip client
 
