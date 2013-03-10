@@ -3,8 +3,7 @@
 ```bash
 $ cd /tmp
 $ sudo apt-get install python-setuptools python-dev build-essential
-$ sudo easy_install -U pip
-$ sudo pip install virtualenv
+$ # http://www.virtualenv.org/en/latest/#installation
 $ virtualenv --no-site-packages virtualtuf
 $ source virtualtuf/bin/activate
 ```
