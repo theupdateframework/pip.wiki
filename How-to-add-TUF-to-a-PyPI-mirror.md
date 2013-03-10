@@ -2,9 +2,10 @@
 
 ```bash
 $ cd /tmp
-$ sudo apt-get install python-setuptools python-dev build-essential
-$ # http://www.virtualenv.org/en/latest/#installation
-$ virtualenv --no-site-packages virtualtuf
+$ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-X.X.tar.gz
+$ tar xvfz virtualenv-X.X.tar.gz
+$ cd virtualenv-X.X
+$ python virtualenv.py --no-site-packages virtualtuf
 $ source virtualtuf/bin/activate
 ```
 
