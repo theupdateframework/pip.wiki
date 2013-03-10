@@ -1,24 +1,36 @@
+## Set up pip + virtualenv
+
+```bash
+$ cd /tmp
+$ sudo apt-get install python-setuptools python-dev build-essential
+$ sudo easy_install -U pip
+$ sudo pip install virtualenv
+$ virtualenv --no-site-packages virtualtuf
+$ source virtualtuf/bin/activate
+```
+
 ## Set up PyPI mirror
 
 - Set up a PyPI mirror with [pep381client](https://pypi.python.org/pypi/pep381client).
 
 ```bash
-mkdir /home/user/pypi-mirror/
-cd /home/user/pypi-mirror/
-pip install pep381client
-pep381run .
+$ cd /tmp
+$ mkdir pypi-mirror
+$ cd pypi-mirror
+$ pip install pep381client
+$ pep381run .
 ```
 
-- At some point, `/home/user/pypi-mirror/web/` should contain what you need to serve your own PyPI mirror over the web.
+- At some point, `/tmp/pypi-mirror/web/` should contain what you need to serve your own PyPI mirror over the web.
 
 ## Install TUF
 
 ```bash
-cd /home/user/
-git clone https://github.com/akonst/tuf.git
-git branch interposition
-cd tuf
-python setup.py install
+$ cd /tmp
+$ git clone https://github.com/akonst/tuf.git
+$ git branch interposition
+$ cd tuf
+$ python setup.py install
 ```
 
 ## Set up TUF for PyPI
@@ -34,8 +46,8 @@ python setup.py install
 ## Check out the TUF-enabled pip client
 
 ```bash
-cd /home/user/
-git clone https://github.com/dachshund/pip.git
+$ cd /tmp
+$ git clone https://github.com/dachshund/pip.git
 ```
 
 - (TODO: set up pip with virtualenv.)
