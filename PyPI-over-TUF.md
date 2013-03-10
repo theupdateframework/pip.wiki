@@ -5,8 +5,8 @@ $ cd /tmp
 $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-X.X.tar.gz
 $ tar xvfz virtualenv-X.X.tar.gz
 $ cd virtualenv-X.X
-$ python virtualenv.py --no-site-packages virtualtuf
-$ source virtualtuf/bin/activate
+$ python virtualenv.py --no-site-packages pypiovertuf
+$ source pypiovertuf/bin/activate
 ```
 
 For more details, please visit [virtualenv](https://pypi.python.org/pypi/virtualenv).
@@ -32,3 +32,9 @@ $ git branch interposition
 $ cd tuf
 $ python setup.py install
 ```
+
+## A TUF version of PyPI
+
+TODO:
+- quickstart.py
+- signercli.py
