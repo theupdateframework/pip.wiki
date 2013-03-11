@@ -1,4 +1,4 @@
-## Set up virtualenv
+## Set up a virtual environment
 
 ```bash
 $ cd /tmp
@@ -11,17 +11,17 @@ $ source pypiovertuf/bin/activate
 
 For more details, please visit [virtualenv](https://pypi.python.org/pypi/virtualenv).
 
-## Set up PyPI mirror
+## Mirror PyPI
 
 ```bash
 $ cd /tmp
-$ mkdir mirror
-$ cd mirror
+$ mkdir pypi.python.org
+$ cd pypi.python.org
 $ pip install pep381client
 $ pep381run .
 ```
 
-At some point, `/tmp/pypi-mirror/web/` should contain what you need to serve your own PyPI mirror over the web.
+At some point, `/tmp/pypi.python.org/web/` should contain what you need to serve your own PyPI mirror over the web.
 
 ## Install TUF
 
@@ -34,6 +34,11 @@ $ python setup.py install
 ```
 
 ## A TUF version of PyPI
+
+```bash
+$ cd /tmp
+$ mkdir pypi.updateframework.com
+```
 
 TODO:
 - quickstart.py
