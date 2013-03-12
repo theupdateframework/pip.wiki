@@ -33,14 +33,16 @@ $ cd tuf
 $ python setup.py install
 ```
 
-## A TUF version of PyPI
+## Securing PyPI with TUF metadata
 
-Prepare an empty TUF project directory.
+Prepare an empty directory for the PyPI index.
 
 ```bash
 $ cd /tmp
 $ mkdir pypi.updateframework.com
 ```
+
+### Quick start
 
 We now demonstrate how to use quickstart.py to quickly get TUF metadata.
 
@@ -113,5 +115,6 @@ Enter the metadata directory: ./repository/metadata
 [2013-03-12 02:42:08,903] [tuf.signercli] [INFO] a2914e361e3a9a0ca54dfda684e3d7189a1affc026ad9e26ca14462eaa167805 : ['targets']
 ```
 
-TODO:
+### Delegating targets to the simple role
+
 - signercli.py
