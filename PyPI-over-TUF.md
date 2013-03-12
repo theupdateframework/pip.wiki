@@ -220,7 +220,7 @@ Enter the metadata directory: ./repository/metadata
 [2013-03-12 03:11:27,094] [tuf.signercli] [INFO] 39bb13f047f10964f84388978acd5433ffe4e09bcc07629b13ab6f8cd8af2953 : []
 ```
 
-### Delegating from targets to targets/simple
+### Delegate from targets to targets/simple
 
 ```bash
 $ mkdir repository/targets/simple/
@@ -230,7 +230,7 @@ No handlers could be found for logger "tuf.hash"
 Enter the metadata directory: ./repository/metadata
 
 The directory entered below should be located within the repository's targets directory.
-Enter the directory containing the delegated role's target files: ./repository/targets/simple
+Enter the directory containing the delegated role's target files: ./repository/targets/simple/
 [2013-03-12 03:23:46,937] [tuf.signercli] [INFO] Listing "targets" and all available delegated roles.
 [2013-03-12 03:23:46,937] [tuf.signercli] [INFO] targets
 
@@ -269,7 +269,7 @@ Enter the keyid or "quit" when done: quit
 [2013-03-12 03:24:23,924] [tuf.signerlib] [INFO] Writing to '/tmp/quickstart/repository/metadata/targets.txt'
 ```
 
-### Delegating from targets to targets/simple/Django
+### Delegate from targets to targets/simple/Django
 
 ```bash
 $ cp -r /tmp/pypi.python.org/web/simple/Django/ repository/targets/simple/
@@ -317,4 +317,55 @@ Enter the keyid or "quit" when done: quit
 [2013-03-12 03:33:36,117] [tuf.signerlib] [INFO] Writing to '/tmp/quickstart/repository/metadata/targets/simple/Django.txt'
 [2013-03-12 03:33:36,117] [tuf.signerlib] [INFO] Signing '/tmp/quickstart/repository/metadata/targets/simple.txt' with 69e3ac980b2076bd19ff597de6b2a31d89451f2102197cda59dd48f213987b01
 [2013-03-12 03:33:36,122] [tuf.signerlib] [INFO] Writing to '/tmp/quickstart/repository/metadata/targets/simple.txt'
+```
+
+### Delegate from targets to targets/packages
+
+```bash
+$ mkdir repository/targets/packages/
+$ signercli.py --makedelegation ./keystore/
+No handlers could be found for logger "tuf.hash"
+
+Enter the metadata directory: ./repository/metadata
+
+The directory entered below should be located within the repository's targets directory.
+Enter the directory containing the delegated role's target files: ./repository/targets/packages/
+[2013-03-12 03:40:28,243] [tuf.signercli] [INFO] Listing "targets" and all available delegated roles.
+[2013-03-12 03:40:28,243] [tuf.signercli] [INFO] targets/simple/Django
+[2013-03-12 03:40:28,243] [tuf.signercli] [INFO] targets
+[2013-03-12 03:40:28,243] [tuf.signercli] [INFO] targets/simple
+
+Choose and enter the parent role's full name: targets
+
+Enter the password for targets (a2914e361e3a9a0ca54dfda684e3d7189a1affc026ad9e26ca14462eaa167805): 
+[2013-03-12 03:40:36,146] [tuf.keystore] [INFO] Loading private key(s) from '/tmp/quickstart/keystore'
+[2013-03-12 03:40:36,157] [tuf.keystore] [INFO] Loaded key: a2914e361e3a9a0ca54dfda684e3d7189a1affc026ad9e26ca14462eaa167805
+[2013-03-12 03:40:36,162] [tuf.keystore] [INFO] Done.
+
+Enter the delegated role's name: packages
+[2013-03-12 03:40:42,395] [tuf.signercli] [INFO] Listing the keyids in '/tmp/quickstart/keystore'
+[2013-03-12 03:40:42,396] [tuf.signercli] [INFO] 69e3ac980b2076bd19ff597de6b2a31d89451f2102197cda59dd48f213987b01 : ['targets/simple']
+[2013-03-12 03:40:42,396] [tuf.signercli] [INFO] 76dc83420d696d97e0a083d1ff4cd38d12c4b921756390e8c15081a75f4f3fcd : []
+[2013-03-12 03:40:42,396] [tuf.signercli] [INFO] 009453eafb7c9c3b88a6830c506e490fb50856dae521a87a05dd57645ede6094 : []
+[2013-03-12 03:40:42,396] [tuf.signercli] [INFO] 72e130cb3906ccb798c564ae6faaee24e0cbbd13dc635438489189aac65590c1 : ['targets/simple/Django']
+[2013-03-12 03:40:42,396] [tuf.signercli] [INFO] a2914e361e3a9a0ca54dfda684e3d7189a1affc026ad9e26ca14462eaa167805 : ['targets']
+[2013-03-12 03:40:42,396] [tuf.signercli] [INFO] b320565db7d76369aa86e90950e53f0ce2a1060d5bda985763fbf85bc5e78191 : [u'timestamp']
+[2013-03-12 03:40:42,397] [tuf.signercli] [INFO] 1d1dab8b40bd8fa0ba9d88a6c560f1e1bfaed8b5483f5739a9832d444b654064 : [u'release']
+[2013-03-12 03:40:42,397] [tuf.signercli] [INFO] 435b00a9bdf5370c414fe97501b78127771b887d45b23dfa5a0e9e84945e10d9 : [u'root']
+[2013-03-12 03:40:42,397] [tuf.signercli] [INFO] 39bb13f047f10964f84388978acd5433ffe4e09bcc07629b13ab6f8cd8af2953 : []
+[2013-03-12 03:40:42,397] [tuf.signercli] [INFO] The keyid of the delegated role must be loaded.
+
+Enter the keyid or "quit" when done: 009453eafb7c9c3b88a6830c506e490fb50856dae521a87a05dd57645ede6094
+
+Enter the keyid's password: 
+[2013-03-12 03:41:00,751] [tuf.keystore] [INFO] Loading private key(s) from '/tmp/quickstart/keystore'
+[2013-03-12 03:41:00,761] [tuf.keystore] [INFO] Loaded key: 009453eafb7c9c3b88a6830c506e490fb50856dae521a87a05dd57645ede6094
+[2013-03-12 03:41:00,761] [tuf.keystore] [INFO] Done.
+
+Enter the keyid or "quit" when done: quit
+[2013-03-12 03:41:02,486] [tuf.signercli] [INFO] The target paths for 'packages': []
+[2013-03-12 03:41:02,486] [tuf.signerlib] [INFO] Signing '/tmp/quickstart/repository/metadata/targets/packages.txt' with 009453eafb7c9c3b88a6830c506e490fb50856dae521a87a05dd57645ede6094
+[2013-03-12 03:41:02,491] [tuf.signerlib] [INFO] Writing to '/tmp/quickstart/repository/metadata/targets/packages.txt'
+[2013-03-12 03:41:02,492] [tuf.signerlib] [INFO] Signing '/tmp/quickstart/repository/metadata/targets.txt' with a2914e361e3a9a0ca54dfda684e3d7189a1affc026ad9e26ca14462eaa167805
+[2013-03-12 03:41:02,501] [tuf.signerlib] [INFO] Writing to '/tmp/quickstart/repository/metadata/targets.txt'
 ```
