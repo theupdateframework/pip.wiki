@@ -528,3 +528,22 @@ Enter the keyid or "quit" when done: quit
 [2013-03-12 03:54:02,688] [tuf.signerlib] [INFO] Signing '/tmp/quickstart/repository/metadata/targets/packages/source/D.txt' with 76dc83420d696d97e0a083d1ff4cd38d12c4b921756390e8c15081a75f4f3fcd
 [2013-03-12 03:54:02,691] [tuf.signerlib] [INFO] Writing to '/tmp/quickstart/repository/metadata/targets/packages/source/D.txt'
 ```
+
+### List keys and associated roles after target delegations
+
+```bash
+$ signercli.py --listkeys ./keystore/
+No handlers could be found for logger "tuf.hash"
+
+Enter the metadata directory: ./repository/metadata
+[2013-03-12 03:56:14,464] [tuf.signercli] [INFO] Listing the keyids in '/tmp/quickstart/keystore'
+[2013-03-12 03:56:14,464] [tuf.signercli] [INFO] 69e3ac980b2076bd19ff597de6b2a31d89451f2102197cda59dd48f213987b01 : ['targets/simple']
+[2013-03-12 03:56:14,464] [tuf.signercli] [INFO] 76dc83420d696d97e0a083d1ff4cd38d12c4b921756390e8c15081a75f4f3fcd : ['targets/packages/source/D']
+[2013-03-12 03:56:14,465] [tuf.signercli] [INFO] 009453eafb7c9c3b88a6830c506e490fb50856dae521a87a05dd57645ede6094 : ['targets/packages']
+[2013-03-12 03:56:14,465] [tuf.signercli] [INFO] 72e130cb3906ccb798c564ae6faaee24e0cbbd13dc635438489189aac65590c1 : ['targets/simple/Django', 'targets/packages/source/D/Django']
+[2013-03-12 03:56:14,465] [tuf.signercli] [INFO] a2914e361e3a9a0ca54dfda684e3d7189a1affc026ad9e26ca14462eaa167805 : ['targets']
+[2013-03-12 03:56:14,465] [tuf.signercli] [INFO] b320565db7d76369aa86e90950e53f0ce2a1060d5bda985763fbf85bc5e78191 : [u'timestamp']
+[2013-03-12 03:56:14,465] [tuf.signercli] [INFO] 1d1dab8b40bd8fa0ba9d88a6c560f1e1bfaed8b5483f5739a9832d444b654064 : [u'release']
+[2013-03-12 03:56:14,465] [tuf.signercli] [INFO] 435b00a9bdf5370c414fe97501b78127771b887d45b23dfa5a0e9e84945e10d9 : [u'root']
+[2013-03-12 03:56:14,465] [tuf.signercli] [INFO] 39bb13f047f10964f84388978acd5433ffe4e09bcc07629b13ab6f8cd8af2953 : ['targets/packages/source']
+```
