@@ -583,3 +583,11 @@ Enter the password for the timestamp role (b320565db7d76369aa86e90950e53f0ce2a10
 [2013-03-12 04:04:47,464] [tuf.signerlib] [INFO] Signing '/tmp/quickstart/repository/metadata/timestamp.txt' with b320565db7d76369aa86e90950e53f0ce2a1060d5bda985763fbf85bc5e78191
 [2013-03-12 04:04:47,475] [tuf.signerlib] [INFO] Writing to '/tmp/quickstart/repository/metadata/timestamp.txt'
 ```
+
+## Serve PyPI with TUF metadata
+
+```bash
+cp -r repository/* /tmp/pypi.updateframework.com/
+```
+
+Now you are ready to serve PyPI with TUF metadata off `/tmp/pypi.updateframework.com`.
