@@ -46,7 +46,7 @@ $ mkdir pypi.updateframework.com
 
 We now demonstrate how to use quickstart.py to quickly get TUF metadata.
 
-(Warning: For pedagogical purposes, we use a low threshold number of signatures for each role. Please do *not* follow this practice for production purposes.)
+(Warning: For pedagogical purposes, we use a small threshold number of signatures for each role. Please do *not* follow this insecure practice for production purposes.)
 
 ```bash
 $ mkdir quickstart
@@ -115,6 +115,111 @@ Enter the metadata directory: ./repository/metadata
 [2013-03-12 02:42:08,903] [tuf.signercli] [INFO] a2914e361e3a9a0ca54dfda684e3d7189a1affc026ad9e26ca14462eaa167805 : ['targets']
 ```
 
-### Delegating targets to the simple role
+### Create keys for delegated target roles
+
+We demonstrate how to generate new RSA keys with signercli.py.
+
+(Warning: For pedagogical purposes, we use the smallest number of bits allowed by signercli.py for each RSA key. Furthermore, we store all the keys in a single directory. Please do *not* follow these insecure practices for production purposes.)
+
+Create the key for the `targets/simple` role:
+
+```bash
+$ signercli.py --genrsakey ./keystore/
+No handlers could be found for logger "tuf.hash"
+
+Enter the number of bits for the RSA key: 2048
+
+Enter a password to encrypt the generated RSA key: 
+Confirm: 
+[2013-03-12 03:00:36,917] [tuf.signerlib] [INFO] Generated a new key: 69e3ac980b2076bd19ff597de6b2a31d89451f2102197cda59dd48f213987b01
+[2013-03-12 03:00:36,918] [tuf.keystore] [INFO] Saving private key(s) to '/tmp/quickstart/keystore'
+[2013-03-12 03:00:36,918] [tuf.keystore] [INFO] '/tmp/quickstart/keystore/69e3ac980b2076bd19ff597de6b2a31d89451f2102197cda59dd48f213987b01.key' saved.
+[2013-03-12 03:00:36,919] [tuf.keystore] [INFO] Done.
+```
+
+Create the key for the `targets/simple/Django` and `targets/packages/source/D/Django` roles:
+
+```bash
+$ signercli.py --genrsakey ./keystore/
+No handlers could be found for logger "tuf.hash"
+
+Enter the number of bits for the RSA key: 2048
+
+Enter a password to encrypt the generated RSA key: 
+Confirm: 
+[2013-03-12 03:05:29,300] [tuf.signerlib] [INFO] Generated a new key: 72e130cb3906ccb798c564ae6faaee24e0cbbd13dc635438489189aac65590c1
+[2013-03-12 03:05:29,301] [tuf.keystore] [INFO] Saving private key(s) to '/tmp/quickstart/keystore'
+[2013-03-12 03:05:29,301] [tuf.keystore] [INFO] '/tmp/quickstart/keystore/72e130cb3906ccb798c564ae6faaee24e0cbbd13dc635438489189aac65590c1.key' saved.
+[2013-03-12 03:05:29,302] [tuf.keystore] [INFO] Done.
+```
+
+Create the key for the `targets/packages` role:
+
+```bash
+$ signercli.py --genrsakey ./keystore/
+No handlers could be found for logger "tuf.hash"
+
+Enter the number of bits for the RSA key: 2048
+
+Enter a password to encrypt the generated RSA key: 
+Confirm: 
+[2013-03-12 03:06:46,230] [tuf.signerlib] [INFO] Generated a new key: 009453eafb7c9c3b88a6830c506e490fb50856dae521a87a05dd57645ede6094
+[2013-03-12 03:06:46,231] [tuf.keystore] [INFO] Saving private key(s) to '/tmp/quickstart/keystore'
+[2013-03-12 03:06:46,231] [tuf.keystore] [INFO] '/tmp/quickstart/keystore/009453eafb7c9c3b88a6830c506e490fb50856dae521a87a05dd57645ede6094.key' saved.
+[2013-03-12 03:06:46,232] [tuf.keystore] [INFO] Done.
+```
+
+Create the key for the `targets/packages/source` role:
+
+```bash
+$ signercli.py --genrsakey ./keystore/
+No handlers could be found for logger "tuf.hash"
+
+Enter the number of bits for the RSA key: 2048
+
+Enter a password to encrypt the generated RSA key: 
+Confirm: 
+[2013-03-12 03:09:14,805] [tuf.signerlib] [INFO] Generated a new key: 39bb13f047f10964f84388978acd5433ffe4e09bcc07629b13ab6f8cd8af2953
+[2013-03-12 03:09:14,805] [tuf.keystore] [INFO] Saving private key(s) to '/tmp/quickstart/keystore'
+[2013-03-12 03:09:14,806] [tuf.keystore] [INFO] '/tmp/quickstart/keystore/39bb13f047f10964f84388978acd5433ffe4e09bcc07629b13ab6f8cd8af2953.key' saved.
+[2013-03-12 03:09:14,806] [tuf.keystore] [INFO] Done.
+```
+
+Create the key for the `targets/packages/source/D` role:
+
+```bash
+$ signercli.py --genrsakey ./keystore/
+No handlers could be found for logger "tuf.hash"
+
+Enter the number of bits for the RSA key: 2048
+
+Enter a password to encrypt the generated RSA key: 
+Confirm: 
+[2013-03-12 03:10:02,962] [tuf.signerlib] [INFO] Generated a new key: 76dc83420d696d97e0a083d1ff4cd38d12c4b921756390e8c15081a75f4f3fcd
+[2013-03-12 03:10:02,962] [tuf.keystore] [INFO] Saving private key(s) to '/tmp/quickstart/keystore'
+[2013-03-12 03:10:02,963] [tuf.keystore] [INFO] '/tmp/quickstart/keystore/76dc83420d696d97e0a083d1ff4cd38d12c4b921756390e8c15081a75f4f3fcd.key' saved.
+[2013-03-12 03:10:02,963] [tuf.keystore] [INFO] Done.
+```
+
+List all the keys:
+
+```bash
+$ signercli.py --listkeys ./keystore/
+No handlers could be found for logger "tuf.hash"
+
+Enter the metadata directory: ./repository/metadata
+[2013-03-12 03:11:27,093] [tuf.signercli] [INFO] Listing the keyids in '/tmp/quickstart/keystore'
+[2013-03-12 03:11:27,093] [tuf.signercli] [INFO] 69e3ac980b2076bd19ff597de6b2a31d89451f2102197cda59dd48f213987b01 : []
+[2013-03-12 03:11:27,093] [tuf.signercli] [INFO] 76dc83420d696d97e0a083d1ff4cd38d12c4b921756390e8c15081a75f4f3fcd : []
+[2013-03-12 03:11:27,093] [tuf.signercli] [INFO] 009453eafb7c9c3b88a6830c506e490fb50856dae521a87a05dd57645ede6094 : []
+[2013-03-12 03:11:27,093] [tuf.signercli] [INFO] 72e130cb3906ccb798c564ae6faaee24e0cbbd13dc635438489189aac65590c1 : []
+[2013-03-12 03:11:27,093] [tuf.signercli] [INFO] a2914e361e3a9a0ca54dfda684e3d7189a1affc026ad9e26ca14462eaa167805 : ['targets']
+[2013-03-12 03:11:27,094] [tuf.signercli] [INFO] b320565db7d76369aa86e90950e53f0ce2a1060d5bda985763fbf85bc5e78191 : [u'timestamp']
+[2013-03-12 03:11:27,094] [tuf.signercli] [INFO] 1d1dab8b40bd8fa0ba9d88a6c560f1e1bfaed8b5483f5739a9832d444b654064 : [u'release']
+[2013-03-12 03:11:27,094] [tuf.signercli] [INFO] 435b00a9bdf5370c414fe97501b78127771b887d45b23dfa5a0e9e84945e10d9 : [u'root']
+[2013-03-12 03:11:27,094] [tuf.signercli] [INFO] 39bb13f047f10964f84388978acd5433ffe4e09bcc07629b13ab6f8cd8af2953 : []
+```
+
+### Delegating targets
 
 - signercli.py
