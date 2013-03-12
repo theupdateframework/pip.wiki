@@ -565,3 +565,21 @@ Enter the password for the release role (1d1dab8b40bd8fa0ba9d88a6c560f1e1bfaed8b
 [2013-03-12 04:02:43,224] [tuf.signerlib] [INFO] Signing '/tmp/quickstart/repository/metadata/release.txt' with 1d1dab8b40bd8fa0ba9d88a6c560f1e1bfaed8b5483f5739a9832d444b654064
 [2013-03-12 04:02:43,230] [tuf.signerlib] [INFO] Writing to '/tmp/quickstart/repository/metadata/release.txt'
 ```
+
+### Make a new timestamp
+
+```bash
+$ signercli.py --maketimestamp ./keystore/
+No handlers could be found for logger "tuf.hash"
+
+Enter the metadata directory: ./repository/metadata
+
+Enter the configuration file path: ./repository/config.cfg
+
+Enter the password for the timestamp role (b320565db7d76369aa86e90950e53f0ce2a1060d5bda985763fbf85bc5e78191): 
+[2013-03-12 04:04:47,448] [tuf.keystore] [INFO] Loading private key(s) from '/tmp/quickstart/keystore'
+[2013-03-12 04:04:47,450] [tuf.keystore] [INFO] Loaded key: b320565db7d76369aa86e90950e53f0ce2a1060d5bda985763fbf85bc5e78191
+[2013-03-12 04:04:47,464] [tuf.keystore] [INFO] Done.
+[2013-03-12 04:04:47,464] [tuf.signerlib] [INFO] Signing '/tmp/quickstart/repository/metadata/timestamp.txt' with b320565db7d76369aa86e90950e53f0ce2a1060d5bda985763fbf85bc5e78191
+[2013-03-12 04:04:47,475] [tuf.signerlib] [INFO] Writing to '/tmp/quickstart/repository/metadata/timestamp.txt'
+```
