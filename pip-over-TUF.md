@@ -27,6 +27,7 @@ $ python setup.py install
 $ cd /tmp
 $ git clone https://github.com/dachshund/pip.git
 $ cd pip
+$ git checkout tuf
 $ python setup.py install
 $ pip install Django -v --log pip.log --no-install
 No handlers could be found for logger "tuf.hash"
