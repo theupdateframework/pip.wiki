@@ -78,3 +78,5 @@ Successfully downloaded Django
 ```
 
 (Note that here we overwrote the virtualenv copy of pip with our modified version of pip.)
+
+(Shout-out: thanks to Gaetano Pressimone for helping us to test these instructions!)
