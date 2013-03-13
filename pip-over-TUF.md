@@ -16,8 +16,8 @@ For more details, please visit [virtualenv](https://pypi.python.org/pypi/virtual
 ```bash
 $ cd /tmp
 $ git clone https://github.com/akonst/tuf.git
-$ git branch interposition
 $ cd tuf
+$ git checkout interposition
 $ python setup.py install
 ```
 
