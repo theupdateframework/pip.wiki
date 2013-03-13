@@ -591,3 +591,19 @@ cp -r repository/* /tmp/pypi.updateframework.com/
 ```
 
 Now you are ready to serve PyPI with TUF metadata off `/tmp/pypi.updateframework.com`.
+
+## Download example of PyPI with TUF metadata
+
+You may [download a copy of the PyPI TUF metadata](https://www.dropbox.com/s/9or64n9kca7k7c1/quickstart.tar.gz) we created with this tutorial. You may use `git` to inspect how every step of the tutorial was derived.
+
+**Warning**: We are distributing the entire copy of the quickstart data (metadata, targets and keys) so that you may be able to test our pedagogical example. Please do **not** follow this insecure practice for production purposes!
+
+Note: The password for each role is simply the case-sensitive base name of each role (e.g. "targets" for the targets role, "Django" for the targets/simple/Django and targets/packages/source/D/Django roles).
+
+```bash
+$ curl -OL https://www.dropbox.com/s/9or64n9kca7k7c1/quickstart.tar.gz
+$ md5sum quickstart.tar.gz 
+e41ef310e26c3a3112ee3eadf7abcf8f  quickstart.tar.gz
+$ sha512sum quickstart.tar.gz 
+b14832d87cca68ed37075684aaf7d7e042bf3cf90aa0e4e6452d7e6999b85fde58956022f77fe93fb253751bfd8b1cc87fed5c0d263f45fb74b99e7acd884f92  quickstart.tar.gz
+```
