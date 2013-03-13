@@ -28,8 +28,8 @@ At some point, `/tmp/pypi.python.org/web/` should contain what you need to serve
 ```bash
 $ cd /tmp
 $ git clone https://github.com/akonst/tuf.git
-$ git branch interposition
 $ cd tuf
+$ git checkout interposition
 $ python setup.py install
 ```
 
