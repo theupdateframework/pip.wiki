@@ -30,35 +30,32 @@ $ cd pip
 $ git checkout tuf
 $ python setup.py install
 $ pip install Django -v --log pip.log --no-install
-No handlers could be found for logger "tuf.hash"
+[2013-03-14 20:37:02,082] [tuf.hash] [WARNING] Pycrypto hash algorithms could not be imported.  Supported libraries: ['hashlib', 'pycrypto']
+[2013-03-14 20:37:02,091] [tuf.interposition] [INFO] Updater added for Configuration(netloc=pypi.python.org:80).
 Downloading/unpacking Django
-[2013-03-13 01:47:15,857] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/timestamp.txt
-[2013-03-13 01:47:16,278] [tuf] [INFO] Metadata 'release.txt' has changed.
-[2013-03-13 01:47:16,278] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/release.txt
-[2013-03-13 01:47:16,692] [tuf] [INFO] Metadata 'targets.txt' has changed.
-[2013-03-13 01:47:16,693] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets.txt
-[2013-03-13 01:47:17,111] [tuf] [INFO] Metadata u'targets/packages.txt' has changed.
-[2013-03-13 01:47:17,111] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets/packages.txt
-[2013-03-13 01:47:17,523] [tuf] [INFO] Metadata u'targets/packages/source.txt' has changed.
-[2013-03-13 01:47:17,523] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets/packages/source.txt
-[2013-03-13 01:47:17,941] [tuf] [INFO] Metadata u'targets/packages/source/D.txt' has changed.
-[2013-03-13 01:47:17,941] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets/packages/source/D.txt
-[2013-03-13 01:47:18,360] [tuf] [INFO] Metadata u'targets/packages/source/D/Django.txt' has changed.
-[2013-03-13 01:47:18,360] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets/packages/source/D/Django.txt
-[2013-03-13 01:47:18,792] [tuf] [INFO] Metadata u'targets/simple.txt' has changed.
-[2013-03-13 01:47:18,793] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets/simple.txt
-[2013-03-13 01:47:19,212] [tuf] [INFO] Metadata u'targets/simple/Django.txt' has changed.
-[2013-03-13 01:47:19,212] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets/simple/Django.txt
-[2013-03-13 01:47:19,641] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/targets/simple/Django/index.html
-[2013-03-13 01:47:20,054] [tuf.download] [INFO] The file's sha256 hash is correct: ca697ea11d91d393cf56f92e342ca2d04cfd81c5f5535e4ac4976ac0dcc90893
+[2013-03-14 20:37:02,112] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/timestamp.txt
+[2013-03-14 20:37:02,539] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/targets/simple/Django/index.html
+[2013-03-14 20:37:02,959] [tuf.download] [INFO] The file's sha256 hash is correct: ca697ea11d91d393cf56f92e342ca2d04cfd81c5f5535e4ac4976ac0dcc90893
+[2013-03-14 20:37:02,963] [tuf.interposition] [WARNING] No updater for hostname www.djangoproject.com.
+[2013-03-14 20:37:02,963] [tuf.interposition] [WARNING] No updater and, hence, interposition for http://www.djangoproject.com/!
+[2013-03-14 20:37:03,045] [tuf.interposition] [WARNING] No updater for hostname www.djangoproject.com.
+[2013-03-14 20:37:03,045] [tuf.interposition] [WARNING] No updater and, hence, interposition for http://www.djangoproject.com/m/bad-installer.txt!
+[2013-03-14 20:37:03,062] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.3/Django-1.3.2.tar.gz because it is not a GET request.
+[2013-03-14 20:37:03,119] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.3/Django-1.3.3.tar.gz because it is not a GET request.
+[2013-03-14 20:37:03,172] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.3/Django-1.3.4.tar.gz because it is not a GET request.
+[2013-03-14 20:37:03,220] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.4/Django-1.4.tar.gz because it is not a GET request.
+[2013-03-14 20:37:03,274] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.4/Django-1.4.1.tar.gz because it is not a GET request.
+[2013-03-14 20:37:03,327] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.4/Django-1.4.4.tar.gz because it is not a GET request.
+[2013-03-14 20:37:03,380] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.4/Django-1.4.2.tar.gz because it is not a GET request.
+[2013-03-14 20:37:03,435] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.4/Django-1.4.5.tar.gz because it is not a GET request.
+[2013-03-14 20:37:03,486] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.3/Django-1.3.7.tar.gz because it is not a GET request.
+[2013-03-14 20:37:03,540] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.3/Django-1.3.5.tar.gz because it is not a GET request.
+[2013-03-14 20:37:03,595] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.4/Django-1.4.3.tar.gz because it is not a GET request.
+[2013-03-14 20:37:03,648] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.3/Django-1.3.6.tar.gz because it is not a GET request.
   Using version 1.4.5 (newest of versions: 1.4.5, 1.4.5, 1.4.4, 1.4.4, 1.4.3, 1.4.3, 1.4.2, 1.4.2, 1.4.1, 1.4.1, 1.4, 1.4, 1.3.7, 1.3.7, 1.3.6, 1.3.6, 1.3.5, 1.3.5, 1.3.4, 1.3.3, 1.3.3, 1.3.2, 1.3.2, 1.3.1, 1.3, 1.2.7, 1.2.6, 1.2.5, 1.2.4, 1.2.3, 1.2.2, 1.2.1, 1.2, 1.1.4, 1.1.3)
-[2013-03-13 01:47:20,823] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/timestamp.txt
-[2013-03-13 01:47:21,237] [tuf] [INFO] Metadata 'release.txt' has changed.
-[2013-03-13 01:47:21,238] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/release.txt
-[2013-03-13 01:47:21,655] [tuf] [INFO] Metadata 'targets.txt' has changed.
-[2013-03-13 01:47:21,655] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets.txt
-[2013-03-13 01:47:22,073] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/targets/packages/source/D/Django/Django-1.4.5.tar.gz
-[2013-03-13 01:48:33,262] [tuf.download] [INFO] The file's sha256 hash is correct: 0e1e8c4217299672bbf9404994717fca2d8d4b7a4f7b8b3b74d413e1fda81428
+[2013-03-14 20:37:03,711] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/timestamp.txt
+[2013-03-14 20:37:04,128] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/targets/packages/source/D/Django/Django-1.4.5.tar.gz
+[2013-03-14 20:38:09,128] [tuf.download] [INFO] The file's sha256 hash is correct: 0e1e8c4217299672bbf9404994717fca2d8d4b7a4f7b8b3b74d413e1fda81428
   Downloading Django-1.4.5.tar.gz (unknown size): 
   Downloading from URL https://pypi.python.org/packages/source/D/Django/Django-1.4.5.tar.gz#md5=851d00905eb70e4aa6384b3b8b111fb7 (from https://pypi.python.org/simple/Django/)
 ...Downloading Django-1.4.5.tar.gz (unknown size): 7.7MB downloaded
