@@ -269,7 +269,7 @@ Enter the keyid or "quit" when done: quit
 [2013-03-12 03:24:23,924] [tuf.signerlib] [INFO] Writing to '/tmp/quickstart/repository/metadata/targets.txt'
 ```
 
-### Delegate from targets to targets/simple/Django
+### Delegate from targets/simple to targets/simple/Django
 
 ```bash
 $ cp -r /tmp/pypi.python.org/web/simple/Django/ repository/targets/simple/
