@@ -9,7 +9,7 @@ $ python virtualenv.py --no-site-packages pipovertuf
 $ source pipovertuf/bin/activate
 ```
 
-For more details, please visit [virtualenv](https://pypi.python.org/pypi/virtualenv).
+**Note**: Be sure to replace the link above to an actual [virtualenv](https://pypi.python.org/pypi/virtualenv) package!
 
 ## Install TUF
 
@@ -100,4 +100,4 @@ Successfully downloaded Django
 
 (Note that here we overwrote the virtualenv copy of pip with our modified version of pip.)
 
-(Shout-out: thanks to Gaetano Pressimone for helping us to test these instructions!)
+(Shout-out: thanks to Gaetano Pressimone and friends for helping us to test these instructions!)
