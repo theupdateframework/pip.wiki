@@ -15,9 +15,9 @@ $ source pipovertuf/bin/activate
 
 ```bash
 $ cd /tmp
-$ git clone https://github.com/akonst/tuf.git
-$ cd tuf
-$ git checkout interposition
+$ curl -OL https://github.com/akonst/tuf/archive/interposition.zip
+$ unzip interposition.zip
+$ cd tuf-interposition
 $ python setup.py install
 ```
 
@@ -25,9 +25,9 @@ $ python setup.py install
 
 ```bash
 $ cd /tmp
-$ git clone https://github.com/dachshund/pip.git
-$ cd pip
-$ git checkout tuf
+$ curl -OL https://github.com/dachshund/pip/archive/tuf.zip
+$ unzip tuf.zip
+$ cd pip-tuf
 $ python setup.py install
 $ pip install Django -v --log pip.log --no-install
 [2013-03-14 21:40:23,557] [tuf.hash] [WARNING] Pycrypto hash algorithms could not be imported.  Supported libraries: ['hashlib', 'pycrypto']
