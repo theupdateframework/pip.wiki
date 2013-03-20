@@ -1,3 +1,5 @@
+**NOTE**: We are beginning to implement [automation for creating, updating and destroying a TUF-secured PyPI mirror](https://github.com/dachshund/pypi.updateframework.com). What follows are manual instructions for doing the same thing; they should be more enlightening for pedagogical purposes, but we do not recommend that anyone does so for production purposes.
+
 ## Set up a virtual environment
 
 ```bash
