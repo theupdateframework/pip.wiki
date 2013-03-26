@@ -11,25 +11,16 @@ $ source pipovertuf/bin/activate
 
 **Note**: Be sure to replace the link above to an actual [virtualenv](https://pypi.python.org/pypi/virtualenv) package!
 
-## Install TUF
+## Install TUF and pip+TUF
 
 ```bash
-$ cd /tmp
-$ curl -OL https://github.com/akonst/tuf/archive/interposition.zip
-$ unzip interposition.zip
-$ cd tuf-interposition
-$ python setup.py install
+$ pip install https://github.com/akonst/tuf/tarball/master
+$ pip install https://github.com/dachshund/pip/tarball/tuf
 ```
 
 ## Check out the TUF-enabled pip client
 
 ```bash
-$ cd /tmp
-$ curl -OL https://github.com/dachshund/pip/archive/tuf.zip
-$ unzip tuf.zip
-$ cd pip-tuf
-$ python setup.py install
-$ pip install Django -v --log pip.log --no-install
 $ pip install Django -v --log pip.log --no-install
 [2013-03-19 01:18:11,133] [tuf.hash] [WARNING] Pycrypto hash algorithms could not be imported.  Supported libraries: ['hashlib', 'pycrypto']
 [2013-03-19 01:18:11,145] [tuf.interposition] [INFO] Updater added for Configuration(netloc=pypi.python.org:80).
@@ -95,6 +86,6 @@ Downloading/unpacking Django
 Successfully downloaded Django
 ```
 
-(Note that here we overwrote the virtualenv copy of pip with our modified version of pip.)
+(Note that here we override the virtualenv copy of pip with our modified version of pip.)
 
 (Shout-out: thanks to Gaetano Pressimone and friends for helping us to test these instructions!)
