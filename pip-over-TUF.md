@@ -17,6 +17,8 @@ $ pip install --upgrade https://github.com/theupdateframework/tuf/archive/path_h
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/tuf-master.zip
 ```
 
+(Note that here we replace the virtualenv copy of pip with our modified version of pip.)
+
 ## Check out the TUF-enabled pip client
 
 ```bash
@@ -84,5 +86,3 @@ Downloading/unpacking Django
     writing manifest file 'pip-egg-info/Django.egg-info/SOURCES.txt'
 Successfully downloaded Django
 ```
-
-(Note that here we replace the virtualenv copy of pip with our modified version of pip.)
