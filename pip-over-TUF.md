@@ -1,29 +1,26 @@
-**NOTE**: We are implementing [automation for creating, updating and destroying a TUF-secured PyPI mirror](https://github.com/dachshund/pypi.updateframework.com). If the demonstration does not work as expected, please bear with us while we set up the automation and check back with us later. Thank you for your patience!
+**NOTE**: We are running [a public TUF-secured PyPI mirror](http://mirror1.poly.edu) with our [automation for creating, updating and destroying a TUF-secured PyPI mirror](https://github.com/dachshund/pypi.updateframework.com). If the demonstration does not work as expected, please bear with us while we set up the automation and check back with us later. Thank you for your patience!
 
 ## Set up virtualenv
 
 ```bash
 $ cd /tmp
-$ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-X.X.tar.gz
-$ tar xvfz virtualenv-X.X.tar.gz
-$ cd virtualenv-X.X
-$ python virtualenv.py --no-site-packages pipovertuf
+$ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1.tar.gz
+$ tar xvfz virtualenv-1.10.1.tar.gz
+$ python virtualenv-1.10.1/virtualenv.py --no-site-packages pipovertuf
 $ source pipovertuf/bin/activate
 ```
-
-**Note**: Be sure to replace the link above to an actual [virtualenv](https://pypi.python.org/pypi/virtualenv) package!
 
 ## Install TUF and pip+TUF
 
 ```bash
-$ pip install https://github.com/akonst/tuf/tarball/master
-$ pip install https://github.com/dachshund/pip/tarball/tuf
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/path_hash_prefix.zip
+$ pip install --upgrade https://github.com/theupdateframework/pip/archive/tuf-master.zip
 ```
 
 ## Check out the TUF-enabled pip client
 
 ```bash
-$ pip install Django -v --log pip.log --no-install
+$ pip install Django
 [2013-03-19 01:18:11,133] [tuf.hash] [WARNING] Pycrypto hash algorithms could not be imported.  Supported libraries: ['hashlib', 'pycrypto']
 [2013-03-19 01:18:11,145] [tuf.interposition] [INFO] Updater added for Configuration(netloc=pypi.python.org:80).
 Downloading/unpacking Django
@@ -88,6 +85,4 @@ Downloading/unpacking Django
 Successfully downloaded Django
 ```
 
-(Note that here we override the virtualenv copy of pip with our modified version of pip.)
-
-(Shout-out: thanks to Gaetano Pressimone and friends for helping us to test these instructions!)
+(Note that here we replace the virtualenv copy of pip with our modified version of pip.)
