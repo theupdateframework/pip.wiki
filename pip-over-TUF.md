@@ -19,7 +19,7 @@ $ pip install --upgrade https://github.com/theupdateframework/pip/archive/tuf-ma
 
 (Note that here we replace the virtualenv copy of pip with our modified version of pip.)
 
-## Check out the TUF-enabled pip client
+## Test the TUF-enabled pip client
 
 ```bash
 $ pip install Django
