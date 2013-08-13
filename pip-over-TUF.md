@@ -86,3 +86,7 @@ Downloading/unpacking Django
     writing manifest file 'pip-egg-info/Django.egg-info/SOURCES.txt'
 Successfully downloaded Django
 ```
+
+## Stress testing pip without and with TUF
+
+[A simple Bash script to find out whether pip with TUF fails where pip without TUF does not.](https://gist.github.com/dachshund/6216561)
