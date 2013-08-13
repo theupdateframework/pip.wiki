@@ -23,68 +23,47 @@ $ pip install --upgrade https://github.com/theupdateframework/pip/archive/tuf-ma
 
 ```bash
 $ pip install Django
-[2013-03-19 01:18:11,133] [tuf.hash] [WARNING] Pycrypto hash algorithms could not be imported.  Supported libraries: ['hashlib', 'pycrypto']
-[2013-03-19 01:18:11,145] [tuf.interposition] [INFO] Updater added for Configuration(netloc=pypi.python.org:80).
+[2013-08-13 18:10:27,720 UTC] [tuf.interposition] [INFO][info:38@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
 Downloading/unpacking Django
-[2013-03-19 01:18:11,163] [tuf.interposition] [INFO] Found updater for hostname=pypi.python.org
-[2013-03-19 01:18:11,165] [tuf.interposition] [INFO] Interposing for https://pypi.python.org/simple/Django/
-[2013-03-19 01:18:11,165] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/timestamp.txt
-[2013-03-19 01:18:11,586] [tuf] [INFO] Metadata 'release.txt' has changed.
-[2013-03-19 01:18:11,587] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/release.txt
-[2013-03-19 01:18:12,003] [tuf] [INFO] Metadata 'targets.txt' has changed.
-[2013-03-19 01:18:12,004] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets.txt
-[2013-03-19 01:18:12,425] [tuf] [INFO] Metadata u'targets/packages.txt' has changed.
-[2013-03-19 01:18:12,425] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets/packages.txt
-[2013-03-19 01:18:12,859] [tuf] [INFO] Metadata u'targets/packages/source.txt' has changed.
-[2013-03-19 01:18:12,860] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets/packages/source.txt
-[2013-03-19 01:18:13,276] [tuf] [INFO] Metadata u'targets/packages/source/D.txt' has changed.
-[2013-03-19 01:18:13,277] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets/packages/source/D.txt
-[2013-03-19 01:18:13,713] [tuf] [INFO] Metadata u'targets/packages/source/D/Django.txt' has changed.
-[2013-03-19 01:18:13,713] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets/packages/source/D/Django.txt
-[2013-03-19 01:18:14,134] [tuf] [INFO] Metadata u'targets/simple.txt' has changed.
-[2013-03-19 01:18:14,134] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets/simple.txt
-[2013-03-19 01:18:14,554] [tuf] [INFO] Metadata u'targets/simple/Django.txt' has changed.
-[2013-03-19 01:18:14,554] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/targets/simple/Django.txt
-[2013-03-19 01:18:14,983] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/targets/simple/Django/index.html
-[2013-03-19 01:18:15,401] [tuf.download] [INFO] The file's sha256 hash is correct: ca697ea11d91d393cf56f92e342ca2d04cfd81c5f5535e4ac4976ac0dcc90893
-[2013-03-19 01:18:15,406] [tuf.interposition] [WARNING] No updater for hostname=www.djangoproject.com
-[2013-03-19 01:18:15,407] [tuf.interposition] [WARNING] No updater or interposition for url=http://www.djangoproject.com/
-[2013-03-19 01:18:15,500] [tuf.interposition] [WARNING] No updater for hostname=www.djangoproject.com
-[2013-03-19 01:18:15,500] [tuf.interposition] [WARNING] No updater or interposition for url=http://www.djangoproject.com/m/bad-installer.txt
-[2013-03-19 01:18:15,516] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.3/Django-1.3.2.tar.gz because it is not a GET request.
-[2013-03-19 01:18:15,570] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.3/Django-1.3.3.tar.gz because it is not a GET request.
-[2013-03-19 01:18:15,625] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.3/Django-1.3.4.tar.gz because it is not a GET request.
-[2013-03-19 01:18:15,677] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.4/Django-1.4.tar.gz because it is not a GET request.
-[2013-03-19 01:18:15,732] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.4/Django-1.4.1.tar.gz because it is not a GET request.
-[2013-03-19 01:18:15,789] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.4/Django-1.4.4.tar.gz because it is not a GET request.
-[2013-03-19 01:18:15,842] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.4/Django-1.4.2.tar.gz because it is not a GET request.
-[2013-03-19 01:18:15,896] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.4/Django-1.4.5.tar.gz because it is not a GET request.
-[2013-03-19 01:18:15,956] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.3/Django-1.3.7.tar.gz because it is not a GET request.
-[2013-03-19 01:18:16,009] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.3/Django-1.3.5.tar.gz because it is not a GET request.
-[2013-03-19 01:18:16,067] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.4/Django-1.4.3.tar.gz because it is not a GET request.
-[2013-03-19 01:18:16,124] [tuf.interposition] [WARNING] Skipping HEAD request to https://www.djangoproject.com/m/releases/1.3/Django-1.3.6.tar.gz because it is not a GET request.
-  Using version 1.4.5 (newest of versions: 1.4.5, 1.4.5, 1.4.4, 1.4.4, 1.4.3, 1.4.3, 1.4.2, 1.4.2, 1.4.1, 1.4.1, 1.4, 1.4, 1.3.7, 1.3.7, 1.3.6, 1.3.6, 1.3.5, 1.3.5, 1.3.4, 1.3.3, 1.3.3, 1.3.2, 1.3.2, 1.3.1, 1.3, 1.2.7, 1.2.6, 1.2.5, 1.2.4, 1.2.3, 1.2.2, 1.2.1, 1.2, 1.1.4, 1.1.3)
-[2013-03-19 01:18:16,191] [tuf.interposition] [INFO] Found updater for hostname=pypi.python.org
-[2013-03-19 01:18:16,192] [tuf.interposition] [INFO] Interposing for https://pypi.python.org/packages/source/D/Django/Django-1.4.5.tar.gz
-[2013-03-19 01:18:16,192] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/metadata/timestamp.txt
-[2013-03-19 01:18:16,613] [tuf.download] [INFO] Downloading: https://updateframework.com/pypi/repository/targets/packages/source/D/Django/Django-1.4.5.tar.gz
-[2013-03-19 01:19:35,153] [tuf.download] [INFO] The file's sha256 hash is correct: 0e1e8c4217299672bbf9404994717fca2d8d4b7a4f7b8b3b74d413e1fda81428
-  Downloading Django-1.4.5.tar.gz (unknown size): 
-  Downloading from URL https://pypi.python.org/packages/source/D/Django/Django-1.4.5.tar.gz#md5=851d00905eb70e4aa6384b3b8b111fb7 (from https://pypi.python.org/simple/Django/)
-...Downloading Django-1.4.5.tar.gz (unknown size): 7.7MB downloaded
+[2013-08-13 18:10:27,722 UTC] [tuf.interposition] [INFO][info:38@utility.py] Found updater for hostname=pypi.python.org
+[2013-08-13 18:10:27,722 UTC] [tuf.interposition] [INFO][info:38@utility.py] Interposing for https://pypi.python.org/simple/Django/
+[2013-08-13 18:10:27,725 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/timestamp.txt
+[2013-08-13 18:10:27,766 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/release.txt.gz
+[2013-08-13 18:10:27,866 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 3286e793754d31592785f94ad9456a25528ace3745d3e02ee765f960ad58dd29
+[2013-08-13 18:10:27,932 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/targets.txt
+[2013-08-13 18:10:27,949 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 6b918f504e4c6ac8e5e61ee6527e74946bf5d9103cdd23c97d4e48ceb513da50
+[2013-08-13 18:10:27,963 UTC] [tuf] [INFO][_visit_child_role:1839@updater.py] Child role u'targets/unclaimed' has target u'simple/Django/index.html'
+[2013-08-13 18:10:27,964 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/targets/unclaimed.txt.gz
+[2013-08-13 18:10:28,016 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: d21db0e6972ac5aacfbe02eae0064b873d56c225ed820351a2939063cd06b3a1
+[2013-08-13 18:10:28,140 UTC] [tuf] [INFO][_visit_child_role:1839@updater.py] Child role u'targets/unclaimed/bb0' has target u'simple/Django/index.html'
+[2013-08-13 18:10:28,147 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/targets/unclaimed/bb0.txt
+[2013-08-13 18:10:28,252 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 7cdc2cdf82ae14e847524b69a3a23962d6f1850af2c1fa44024c8551b662522f
+[2013-08-13 18:10:28,286 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/targets/simple/Django/index.html
+[2013-08-13 18:10:28,302 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 5da65da0240e0e428bd24c7ecf46125b024c2b71202197577a0c179bd957169a
+[2013-08-13 18:10:28,349 UTC] [tuf.interposition] [INFO][info:38@utility.py] Found updater for hostname=pypi.python.org
+[2013-08-13 18:10:28,349 UTC] [tuf.interposition] [INFO][info:38@utility.py] Interposing for https://pypi.python.org/packages/source/D/Django/Django-1.5.1.tar.gz
+[2013-08-13 18:10:28,349 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/timestamp.txt
+[2013-08-13 18:10:28,368 UTC] [tuf] [INFO][_visit_child_role:1839@updater.py] Child role u'targets/unclaimed' has target u'packages/source/D/Django/Django-1.5.1.tar.gz'
+[2013-08-13 18:10:28,417 UTC] [tuf] [INFO][_visit_child_role:1839@updater.py] Child role u'targets/unclaimed/8cc' has target u'packages/source/D/Django/Django-1.5.1.tar.gz'
+[2013-08-13 18:10:28,423 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/targets/unclaimed/8cc.txt
+[2013-08-13 18:10:28,459 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 7504146d826c711f30e7df0e3fe0af61e45059897221106e44113cfbf18c6e75
+[2013-08-13 18:10:28,489 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/targets/packages/source/D/Django/Django-1.5.1.tar.gz
+[2013-08-13 18:10:31,002 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 885fadcbb8963c0ccda5d9d2cca792970b0289b4e662406b2de2b736ff46123d
+  Downloading Django-1.5.1.tar.gz (unknown size): 8.0MB downloaded
   Running setup.py egg_info for package Django
-    running egg_info
-    creating pip-egg-info/Django.egg-info
-    writing pip-egg-info/Django.egg-info/PKG-INFO
-    writing top-level names to pip-egg-info/Django.egg-info/top_level.txt
-    writing dependency_links to pip-egg-info/Django.egg-info/dependency_links.txt
-    writing manifest file 'pip-egg-info/Django.egg-info/SOURCES.txt'
-    warning: manifest_maker: standard file '-c' not found
     
-    reading manifest file 'pip-egg-info/Django.egg-info/SOURCES.txt'
-    reading manifest template 'MANIFEST.in'
-    writing manifest file 'pip-egg-info/Django.egg-info/SOURCES.txt'
-Successfully downloaded Django
+    warning: no previously-included files matching '__pycache__' found under directory '*'
+    warning: no previously-included files matching '*.py[co]' found under directory '*'
+Installing collected packages: Django
+  Running setup.py install for Django
+    changing mode of build/scripts-2.7/django-admin.py from 664 to 775
+    
+    warning: no previously-included files matching '__pycache__' found under directory '*'
+    warning: no previously-included files matching '*.py[co]' found under directory '*'
+    changing mode of /tmp/pipovertuf/bin/django-admin.py to 775
+Successfully installed Django
+Cleaning up...
+[2013-08-13 18:10:35,160 UTC] [tuf.interposition] [INFO][info:38@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 ```
 
 ## Stress testing pip without and with TUF
