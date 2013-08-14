@@ -66,3 +66,11 @@ Cleaning up...
 ## Stress testing pip without and with TUF
 
 [A simple Bash script to find out whether pip with TUF fails where pip without TUF does not.](https://gist.github.com/dachshund/6216561)
+
+## Known issues
+
+* TUF does yet not work out-of-the-box on [Microsoft Windows](https://github.com/theupdateframework/tuf/issues/35) and [Apple OS X](https://github.com/theupdateframework/tuf/issues/68).
+* pip with TUF does not yet have the luxury of [being corrected about misspelled PyPI packages](https://github.com/theupdateframework/pip/issues/3).
+* [pip with TUF](https://github.com/theupdateframework/pip/issues/1) does not yet communicate via SSL to the [TUF-secured PyPI mirror](https://github.com/theupdateframework/pypi.updateframework.com/issues/8).
+* pip with TUF should [correctly handle package names with Unicode characters](https://github.com/theupdateframework/pip/issues/4).
+* [Some PyPI requests are not subject to interposition](https://github.com/theupdateframework/pip/issues/2).
