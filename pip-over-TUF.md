@@ -67,11 +67,23 @@ Cleaning up...
 
 [A simple Bash script to find out whether pip with TUF fails where pip without TUF does not.](https://gist.github.com/dachshund/6216561)
 
+### How efficient is it?
+
+Presently, downloading any package for the very first time will incur an overhead of about 1.3KB (timestamp.txt) + 48.5KB bytes (release.txt.gz) + 3.5KB bytes (targets.txt) + 16KB bytes (targets/unclaimed.txt.gz) + 41.7KB (targets/unclaimed/BIN.txt) = 111KB.
+
+Assuming no changes to target delegations, downloading any package from a new release will incur a smaller overhead of about 1.3KB (timestamp.txt) + 48.5KB bytes (release.txt.gz) + 41.7KB (targets/unclaimed/BIN.txt) = 91.5KB.
+
+Assuming no changes to target delegations, downloading any package from an old release will incur a smaller overhead of about 1.3KB (timestamp.txt) + 41.7KB (targets/unclaimed/BIN.txt) = 43KB. If the bin has already been downloaded, then the overhead will only be about 1.3KB (timestamp.txt).
+
 ### How stable is it?
 
-In a stress test of 1,669 randomly chosen packages from PyPI, we found that pip with TUF failed to install only 18 (1.08%) of those packages. We know the reasons for these failures which are documented in the next section. If you see a failure that is not explained by these known issues, please [report it on our bug tracker](https://github.com/theupdateframework/pip/issues).
+In a stress test of 1,825 (9.25%) randomly chosen packages from a total of 19,723 packages, we found that pip with TUF failed to install only 20 (1.1%) of those packages. We know the reasons for these failures which are documented in the next section. If you see a failure that is not explained by these known issues, please [report it on our bug tracker](https://github.com/theupdateframework/pip/issues).
 
 Your stress tests results may vary because every test randomly shuffles the order of packages. Furthermore, we have not yet publicly shared our temporary workaround for [an issue which affects the stress test results](https://github.com/theupdateframework/pip/issues/3).
+
+### How does it work?
+
+We refer to you our [design document on securing PyPI and pip with TUF](https://docs.google.com/document/d/1sHMhgrGXNCvBZdmjVJzuoN5uMaUAUDWBmn3jo7vxjjw/edit?usp=sharing) for more details.
 
 ## Known issues
 
