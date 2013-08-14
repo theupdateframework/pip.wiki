@@ -67,6 +67,10 @@ Cleaning up...
 
 [A simple Bash script to find out whether pip with TUF fails where pip without TUF does not.](https://gist.github.com/dachshund/6216561)
 
+### How stable is it?
+
+In a stress test of 1,669 randomly chosen packages from PyPI, we found that pip with TUF failed to install about 1.08% of those packages. We know the reasons for these failures which are documented in the next section.
+
 ## Known issues
 
 * TUF does yet not work out-of-the-box on [Microsoft Windows](https://github.com/theupdateframework/tuf/issues/35) and [Apple OS X](https://github.com/theupdateframework/tuf/issues/68).
