@@ -69,7 +69,7 @@ Cleaning up...
 
 ### How stable is it?
 
-In a stress test of 1,669 randomly chosen packages from PyPI, we found that pip with TUF failed to install about 1.08% of those packages. We know the reasons for these failures which are documented in the next section.
+In a stress test of 1,669 randomly chosen packages from PyPI, we found that pip with TUF failed to install about 1.08% of those packages. We know the reasons for these failures which are documented in the next section. If you see a failure that is not explained by these known issues, please [report it on our bug tracker](https://github.com/theupdateframework/pip/issues).
 
 ## Known issues
 
