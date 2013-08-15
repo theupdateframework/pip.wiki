@@ -78,7 +78,7 @@ Assuming no changes to target delegations, downloading any package from an old r
 
 ### How stable is it?
 
-In a stress test of 1,972 (10%) randomly chosen packages from a total of 19,723 packages, we found that pip with TUF failed to install only 20 (1.01%) of those packages. We know the reasons for these failures which are documented in the next section. If you see a failure that is not explained by these known issues, please [report it on our bug tracker](https://github.com/theupdateframework/pip/issues).
+In a stress test of 1,972 (5.87%) randomly chosen packages from a total of 33,623 packages, we found that pip with TUF failed to install only 20 (1.01%) of those packages. We know the reasons for these failures which are documented in the next section. If you see a failure that is not explained by these known issues, please [report it on our bug tracker](https://github.com/theupdateframework/pip/issues).
 
 Your stress tests results may vary because every test randomly shuffles the order of packages. Furthermore, we have not yet publicly shared our temporary workaround for [an issue which affects the stress test results](https://github.com/theupdateframework/pip/issues/3).
 
