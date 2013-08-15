@@ -95,4 +95,6 @@ We refer to you our [design document on securing PyPI and pip with TUF](https://
 * pip with TUF does not yet have the luxury of [being corrected about misspelled PyPI packages](https://github.com/theupdateframework/pip/issues/3).
 * [pip with TUF](https://github.com/theupdateframework/pip/issues/1) does not yet communicate via SSL to the [TUF-secured PyPI mirror](https://github.com/theupdateframework/pypi.updateframework.com/issues/8).
 * pip with TUF should [correctly handle package names with Unicode characters](https://github.com/theupdateframework/pip/issues/4).
+* The TUF-secured PyPI mirror should [require the proper number of keys for every role](https://github.com/theupdateframework/pypi.updateframework.com/issues/2).
+* The TUF-secured PyPI mirror should [require the proper metadata expiry time for every role](https://github.com/theupdateframework/pypi.updateframework.com/issues/10).
 * [Some PyPI requests are not subject to interposition](https://github.com/theupdateframework/pip/issues/2).
