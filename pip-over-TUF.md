@@ -80,7 +80,7 @@ The total amount of TUF metadata is 45MB (0.08%) for 54GB of PyPI data, and as y
 
 ### How stable is it?
 
-In a stress test of 1,972 (5.87%) randomly chosen packages from a total of 33,623 packages, we found that pip with TUF failed to install only 20 (1.01%) of those packages. We know the reasons for these failures which are documented in the next section. If you see a failure that is not explained by these known issues, please [report it on our bug tracker](https://github.com/theupdateframework/pip/issues).
+In a stress test of 1,972 (5.87%) randomly chosen packages from a total of 33,623 packages, we found that pip with TUF failed to install only 20 (1.01%) of those packages. We know the reasons for the failures which are documented in the next section. If you see a failure that is not explained by these known issues, please [report it on our bug tracker](https://github.com/theupdateframework/pip/issues).
 
 Your stress tests results may vary because every test randomly shuffles the order of packages. Furthermore, we have not yet publicly shared our temporary workaround for [an issue which affects the stress test results](https://github.com/theupdateframework/pip/issues/3).
 
@@ -91,7 +91,7 @@ We refer to you our [design document on securing PyPI and pip with TUF](https://
 ## Known issues
 
 * TUF does yet not work out-of-the-box on [Microsoft Windows](https://github.com/theupdateframework/tuf/issues/35) and [Apple OS X](https://github.com/theupdateframework/tuf/issues/68).
-* TUF-secured PyPI mirror needs to [keep reasonably up-to-date with the official PyPI index](https://github.com/theupdateframework/pypi.updateframework.com/issues/9).
+* The TUF-secured PyPI mirror needs to [keep reasonably up-to-date with the official PyPI index](https://github.com/theupdateframework/pypi.updateframework.com/issues/9).
 * pip with TUF does not yet have the luxury of [being corrected about misspelled PyPI packages](https://github.com/theupdateframework/pip/issues/3).
 * [pip with TUF](https://github.com/theupdateframework/pip/issues/1) does not yet communicate via SSL to the [TUF-secured PyPI mirror](https://github.com/theupdateframework/pypi.updateframework.com/issues/8).
 * pip with TUF should [correctly handle package names with Unicode characters](https://github.com/theupdateframework/pip/issues/4).
