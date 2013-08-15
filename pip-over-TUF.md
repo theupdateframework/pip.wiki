@@ -63,6 +63,8 @@ Cleaning up...
 [2013-08-14 18:18:42,894 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 ```
 
+TUF logging (which silently writes to a file by default) has been explicitly directed to the console so that you may see that TUF is actively working to protect your use of pip.
+
 ## Stress testing pip without and with TUF
 
 [A simple Bash script to find out whether pip with TUF fails where pip without TUF does not.](https://gist.github.com/dachshund/6216561)
