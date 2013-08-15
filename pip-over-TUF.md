@@ -76,7 +76,7 @@ Assuming no changes to target delegations, downloading any package from a new re
 
 Assuming no changes to target delegations, downloading any package from an old release will incur a smaller overhead of about 43KB with 1.3KB (timestamp.txt) + 41.7KB (targets/unclaimed/BIN.txt) = 43KB. If the bin has already been downloaded, then the overhead will only be about 1.3KB (timestamp.txt).
 
-The total amount of TUF metadata is 45MB (0.08%) for 54GB of PyPI data.
+The total amount of TUF metadata is 45MB (0.08%) for 54GB of PyPI data, and as you see from the calculations above, we only ever download a fraction of the TUF metadata to download any PyPI package.
 
 ### How stable is it?
 
