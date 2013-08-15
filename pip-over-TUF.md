@@ -23,30 +23,29 @@ $ pip install --upgrade https://github.com/theupdateframework/pip/archive/tuf-ma
 
 ```bash
 $ pip install Django
-[2013-08-14 18:18:35,760 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
-[2013-08-14 18:18:35,760 UTC] [tuf.interposition] [WARNING][warn:44@utility.py] Skipping HEAD request to https://pypi.python.org/simple/Django/ because it is not a GET request.
+[2013-08-15 17:20:49,638 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
 Downloading/unpacking Django
-[2013-08-14 18:18:35,799 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
-[2013-08-14 18:18:35,799 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/simple/Django/
-[2013-08-14 18:18:35,803 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/timestamp.txt
-[2013-08-14 18:18:35,820 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/release.txt.gz
-[2013-08-14 18:18:35,828 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 127bf82c5d0b873ebb6706ab77aee73ff5c88a1213de32543c79157c34239744
-[2013-08-14 18:18:35,900 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/targets.txt
-[2013-08-14 18:18:35,903 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 6b918f504e4c6ac8e5e61ee6527e74946bf5d9103cdd23c97d4e48ceb513da50
-[2013-08-14 18:18:35,910 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/targets/unclaimed.txt.gz
-[2013-08-14 18:18:35,914 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: d21db0e6972ac5aacfbe02eae0064b873d56c225ed820351a2939063cd06b3a1
-[2013-08-14 18:18:36,163 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/targets/unclaimed/bb0.txt
-[2013-08-14 18:18:36,171 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 7cdc2cdf82ae14e847524b69a3a23962d6f1850af2c1fa44024c8551b662522f
-[2013-08-14 18:18:36,217 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/targets/simple/Django/index.html
-[2013-08-14 18:18:36,221 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 5da65da0240e0e428bd24c7ecf46125b024c2b71202197577a0c179bd957169a
-[2013-08-14 18:18:36,261 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
-[2013-08-14 18:18:36,262 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/packages/source/D/Django/Django-1.5.1.tar.gz
-[2013-08-14 18:18:36,262 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/timestamp.txt
-[2013-08-14 18:18:36,434 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/targets/unclaimed/8cc.txt
-[2013-08-14 18:18:36,441 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 7504146d826c711f30e7df0e3fe0af61e45059897221106e44113cfbf18c6e75
-[2013-08-14 18:18:36,481 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/targets/packages/source/D/Django/Django-1.5.1.tar.gz
-[2013-08-14 18:18:37,208 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 885fadcbb8963c0ccda5d9d2cca792970b0289b4e662406b2de2b736ff46123d
-  Downloading Django-1.5.1.tar.gz (unknown size): 8.0MB downloaded
+[2013-08-15 17:20:49,640 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
+[2013-08-15 17:20:49,640 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/simple/Django/
+[2013-08-15 17:20:49,642 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/timestamp.txt
+[2013-08-15 17:20:49,658 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/release.txt.gz
+[2013-08-15 17:20:49,666 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 1a8adbf2cdbe7407d929c21df3bcb1f9e17ac29b6eac829bc23dbb27e195529a
+[2013-08-15 17:20:49,739 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/targets.txt
+[2013-08-15 17:20:49,742 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 6b918f504e4c6ac8e5e61ee6527e74946bf5d9103cdd23c97d4e48ceb513da50
+[2013-08-15 17:20:49,750 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/targets/unclaimed.txt.gz
+[2013-08-15 17:20:49,755 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: cc47b5e912cef5fcb466fa2c613c2a9cdd0f2248a6bb6373e3bd40c9831ad5e4
+[2013-08-15 17:20:50,002 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/targets/unclaimed/bb0.txt
+[2013-08-15 17:20:50,010 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: d007cee3c4a61df37f1449c715aa6505116680a6206476048d55e4c84c7218dd
+[2013-08-15 17:20:50,053 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/targets/simple/Django/index.html
+[2013-08-15 17:20:50,056 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 5f3e004863d73c7375c7b8600dd705ca995b01bfc0c73668d3044bf56f005add
+[2013-08-15 17:20:50,101 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
+[2013-08-15 17:20:50,101 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/packages/source/D/Django/Django-1.5.2.tar.gz
+[2013-08-15 17:20:50,101 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/timestamp.txt
+[2013-08-15 17:20:50,275 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/metadata/targets/unclaimed/53c.txt
+[2013-08-15 17:20:50,282 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: d78108fa6fc172a08eb588be73285a081c192eb42bc8e54b36c66aa2ddb4e65c
+[2013-08-15 17:20:50,322 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://mirror1.poly.edu/targets/packages/source/D/Django/Django-1.5.2.tar.gz
+[2013-08-15 17:20:51,052 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 9a4b19adaaa096843425d426ffbeb928e85d861ff9c106527cb747dc67b434da
+  Downloading Django-1.5.2.tar.gz (unknown size): 8.0MB downloaded
   Running setup.py egg_info for package Django
     
     warning: no previously-included files matching '__pycache__' found under directory '*'
@@ -60,7 +59,7 @@ Installing collected packages: Django
     changing mode of /tmp/test/bin/django-admin.py to 775
 Successfully installed Django
 Cleaning up...
-[2013-08-14 18:18:42,894 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
+[2013-08-15 17:20:56,439 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 ```
 
 TUF logging (which silently writes to a file by default) has been explicitly directed to the console so that you may see that TUF is actively working to protect your use of pip.
