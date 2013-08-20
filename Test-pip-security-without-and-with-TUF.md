@@ -1,4 +1,4 @@
-# Replay attacks
+# Replay and freeze attacks
 
 ## pip without TUF
 
@@ -26,12 +26,28 @@ Downloading/unpacking FooBar
 Cleaning up...
 ```
 
-Now, when you try to upgrade FooBar, suppose the attackers on PyPI show you the previous FooBar (0.1.):
+Now, when you try to upgrade FooBar, suppose the attackers on PyPI replay previous FooBar (0.1.):
 
 ```bash
 $ pip install FooBar --upgrade --index-url http://trishank.poly.edu/replay/repository.previous/targets/simple/
 Requirement already up-to-date: FooBar in ./pipwithouttuf/lib/python2.7/site-packages
 Cleaning up...
+```
+
+Finally, when you try to upgrade FooBar, suppose the attackers on PyPI froze the current FooBar (0.2):
+
+```bash
+# Fast-forward system clock to the future.
+$ sudo date --set="Jan 1 00:00:01 UTC 2014"
+Tue Dec 31 19:00:01 EST 2013
+
+$ pip install FooBar --upgrade --index-url http://trishank.poly.edu/replay/repository.current/targets/simple/
+Requirement already up-to-date: FooBar in ./pip-without-tuf/lib/python2.7/site-packages
+Cleaning up...
+
+# Return system clock to a current time.
+$ sudo ntpdate-debian
+20 Aug 14:22:28 ntpdate[6263]: step time server 91.189.94.4 offset -11511498.693458 sec
 ```
 
 ## pip with TUF
