@@ -99,7 +99,7 @@ Cleaning up...
 [2013-08-20 02:09:52,561 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 ```
 
-Now, when you try to upgrade FooBar, suppose the attackers on PyPI show you the previous FooBar (0.1.):
+Now, when you try to upgrade FooBar, suppose the attackers on PyPI replay previous FooBar (0.1.):
 
 ```bash
 # POINT TO PREVIOUS REPOSITORY STATE.
