@@ -1,6 +1,8 @@
 # Replay attacks
 
-## PIP WITHOUT TUF
+## pip without TUF
+
+Set up the virtual environment:
 
 ```bash
 $ cd  /tmp
@@ -8,8 +10,11 @@ $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1
 $ tar xvfz virtualenv-1.10.1.tar.gz
 $ python virtualenv-1.10.1/virtualenv.py --no-site-packages pip-without-tuf
 $ source pip-without-tuf/bin/activate
+```
 
-# INSTALL LATEST FooBar (0.2).
+First, suppose the attackers on PyPI show you the current FooBar (0.2):
+
+```bash
 $ pip install FooBar --index-url http://trishank.poly.edu/replay/repository.current/targets/simple/
 Downloading/unpacking FooBar
   Downloading FooBar-0.2.tar.gz
@@ -19,14 +24,19 @@ Downloading/unpacking FooBar
     FooBar 0.2
     Successfully installed FooBar
 Cleaning up...
+```
 
-# ATTACKER HAS DOWNGRADED FooBar (0.1). EVEN THOUGH PIP DOES NOT DOWNGRADE, IT HAS NO IDEA ABOUT REPLAY.
+Now, when you try to upgrade FooBar, suppose the attackers on PyPI show you the previous FooBar (0.1.):
+
+```bash
 $ pip install FooBar --upgrade --index-url http://trishank.poly.edu/replay/repository.previous/targets/simple/
 Requirement already up-to-date: FooBar in ./pipwithouttuf/lib/python2.7/site-packages
 Cleaning up...
 ```
 
-## PIP WITH TUF
+## pip with TUF
+
+Set up the virtual environment:
 
 ```bash
 $ cd /tmp
@@ -34,7 +44,11 @@ $ python virtualenv-1.10.1/virtualenv.py --no-site-packages pip-with-tuf
 $ source pip-with-tuf/bin/activate
 $ pip install --upgrade https://github.com/theupdateframework/tuf/archive/path_hash_prefix.zip
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
+```
 
+First, suppose the attackers on PyPI show you the current FooBar (0.2):
+
+```bash
 # POINT TO CURRENT REPOSITORY STATE.
 $ curl http://trishank.poly.edu/replay/repository.current/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
@@ -67,7 +81,11 @@ Downloading/unpacking FooBar
     Successfully installed FooBar
 Cleaning up...
 [2013-08-20 02:09:52,561 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
+```
 
+Now, when you try to upgrade FooBar, suppose the attackers on PyPI show you the previous FooBar (0.1.):
+
+```bash
 # POINT TO PREVIOUS REPOSITORY STATE.
 $ curl http://trishank.poly.edu/replay/repository.previous/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
