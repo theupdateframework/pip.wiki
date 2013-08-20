@@ -148,3 +148,59 @@ Current version: 2
 
 Storing complete log in /home/trishank/.pip/pip.log
 ```
+
+Finally, when you try to upgrade FooBar, suppose the attackers on PyPI froze the current FooBar (0.2):
+
+```bash
+# POINT TO CURRENT REPOSITORY STATE.
+$ curl http://trishank.poly.edu/replay/repository.current/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   537  100   537    0     0  29262      0 --:--:-- --:--:-- --:--:--  524k
+
+# Fast-forward system clock to the future.
+$ sudo date --set="Jan 1 00:00:01 UTC 2014"
+sudo: timestamp too far in the future: Dec 31 19:00:41 2013
+Tue Dec 31 19:00:01 EST 2013
+
+$ pip install --upgrade FooBar
+[2014-01-01 00:00:06,632 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
+[2014-01-01 00:00:06,633 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
+[2014-01-01 00:00:06,633 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
+[2014-01-01 00:00:06,635 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/replay/repository.current/metadata/timestamp.txt
+Cleaning up...
+[2014-01-01 00:00:06,677 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
+Exception:
+Traceback (most recent call last):
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/basecommand.py", line 134, in main
+    status = self.run(options, args)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 245, in run
+    requirement_set.prepare_files(finder, force_root_egg_info=self.bundle, bundle=self.bundle)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/req.py", line 1001, in prepare_files
+    req_to_install, self.upgrade)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 201, in find_requirement
+    page = self._get_page(main_index_url, req)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 554, in _get_page
+    return HTMLPage.get_page(link, req, cache=self.cache)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 671, in get_page
+    resp = urlopen(url)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/__init__.py", line 332, in wrapper
+    return updater.open(url, data=data)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 133, in open
+    filename, headers = self.retrieve(url, data=data)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 168, in retrieve
+    temporary_directory, temporary_filename = self.download_target(target_filepath)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 71, in download_target
+    self.updater.refresh()  # update TUF client repository metadata
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 585, in refresh
+    self._ensure_not_expired(metadata_role)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 1330, in _ensure_not_expired
+    raise tuf.ExpiredMetadataError(message)
+ExpiredMetadataError: Metadata u'/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf-metadata/metadata/current/timestamp.txt' expired on u'2013-12-31 23:59:59 UTC'.
+
+Storing complete log in /home/trishank/.pip/pip.log
+
+# Return system clock to a current time.
+$ sudo ntpdate-debian 
+20 Aug 14:28:15 ntpdate[6324]: step time server 91.189.94.4 offset -11511129.733717 sec
+```
