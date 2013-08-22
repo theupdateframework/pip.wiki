@@ -39,7 +39,6 @@ Finally, when you try to upgrade FooBar, suppose the attackers on PyPI froze the
 ```bash
 # Fast-forward system clock to the future.
 $ sudo date --set="Jan 1 00:00:01 UTC 2014"
-Tue Dec 31 19:00:01 EST 2013
 
 $ pip install FooBar --upgrade --index-url http://trishank.poly.edu/replay/repository.current/targets/simple/
 Requirement already up-to-date: FooBar in ./pip-without-tuf/lib/python2.7/site-packages
@@ -47,7 +46,6 @@ Cleaning up...
 
 # Return system clock to a current time.
 $ sudo ntpdate-debian
-20 Aug 14:22:28 ntpdate[6263]: step time server 91.189.94.4 offset -11511498.693458 sec
 ```
 
 ## pip with TUF
@@ -67,9 +65,6 @@ First, suppose the attackers on PyPI show you the current FooBar (0.2):
 ```bash
 # POINT TO CURRENT REPOSITORY STATE.
 $ curl http://trishank.poly.edu/replay/repository.current/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   535  100   535    0     0   111k      0 --:--:-- --:--:-- --:--:--  261k
 
 # INSTALL LATEST FooBar (0.2).
 $ pip install FooBar
@@ -104,9 +99,6 @@ Now, when you try to upgrade FooBar, suppose the attackers on PyPI replay previo
 ```bash
 # POINT TO PREVIOUS REPOSITORY STATE.
 $ curl http://trishank.poly.edu/replay/repository.previous/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   536  100   536    0     0   117k      0 --:--:-- --:--:-- --:--:--  261k
 
 # ATTACKER HAS DOWNGRADED FooBar (0.1) WITH PREVIOUS, VALID METADATA. PIP WITH TUF CATCHES REPLAY.
 $ pip install --upgrade FooBar
@@ -154,14 +146,9 @@ Finally, when you try to upgrade FooBar, suppose the attackers on PyPI froze the
 ```bash
 # POINT TO CURRENT REPOSITORY STATE.
 $ curl http://trishank.poly.edu/replay/repository.current/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   537  100   537    0     0  29262      0 --:--:-- --:--:-- --:--:--  524k
 
 # Fast-forward system clock to the future.
 $ sudo date --set="Jan 1 00:00:01 UTC 2014"
-sudo: timestamp too far in the future: Dec 31 19:00:41 2013
-Tue Dec 31 19:00:01 EST 2013
 
 $ pip install --upgrade FooBar
 [2014-01-01 00:00:06,632 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
@@ -202,7 +189,6 @@ Storing complete log in /home/trishank/.pip/pip.log
 
 # Return system clock to a current time.
 $ sudo ntpdate-debian 
-20 Aug 14:28:15 ntpdate[6324]: step time server 91.189.94.4 offset -11511129.733717 sec
 ```
 
 # Arbitrary package attacks
