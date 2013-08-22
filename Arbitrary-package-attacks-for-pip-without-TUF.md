@@ -1,0 +1,25 @@
+Set up the virtual environment:
+
+```bash
+$ cd  /tmp
+$ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1.tar.gz
+$ tar xvfz virtualenv-1.10.1.tar.gz
+$ python virtualenv-1.10.1/virtualenv.py --no-site-packages pip-without-tuf
+$ source pip-without-tuf/bin/activate
+```
+
+First, suppose the attackers on PyPI tamper with the FooBar 0.1 package, and update the FooBar simple index with the correct hash of the tampered package:
+
+```bash
+$ pip install FooBar --index-url http://trishank.poly.edu/arbitrary-package/repository.current/targets/simple/
+Downloading/unpacking FooBar
+  Downloading FooBar-0.1.tar.gz
+  Running setup.py egg_info for package FooBar
+    
+Installing collected packages: FooBar
+  Running setup.py install for FooBar
+    TAMPERED FooBar 0.1
+    
+Successfully installed FooBar
+Cleaning up...
+```
