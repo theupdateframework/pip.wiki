@@ -205,7 +205,7 @@ $ python virtualenv-1.10.1/virtualenv.py --no-site-packages pip-without-tuf
 $ source pip-without-tuf/bin/activate
 ```
 
-First, suppose the attackers on PyPI tamper with the FooBar 0.1 package, and update the FooBar simple index to show the hash of the tampered package:
+First, suppose the attackers on PyPI tamper with the FooBar 0.1 package, and update the FooBar simple index with the correct hash of the tampered package:
 
 ```bash
 $ pip install FooBar --index-url http://trishank.poly.edu/arbitrary-package/repository.current/targets/simple/
@@ -233,7 +233,7 @@ $ pip install --upgrade https://github.com/theupdateframework/tuf/archive/path_h
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
 ```
 
-First, suppose the attackers on PyPI tamper with the FooBar 0.1 package, and update the FooBar simple index to show the hash of the tampered package. However, since they do not have the (presumed) offline "targets" keys, they do not tamper with the TUF metadata for FooBar:
+First, suppose the attackers on PyPI tamper with the FooBar 0.1 package, and update the FooBar simple index with the correct hash of the tampered package. However, since they do not have the (presumed) offline "targets" keys, they do not tamper with the TUF metadata for FooBar:
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
@@ -283,7 +283,7 @@ DownloadError: No download locations known.
 Storing complete log in /home/trishank/.pip/pip.log
 ```
 
-Now, suppose the attackers on PyPI tamper with the FooBar 0.1 package, and update the FooBar simple index to show the hash of the tampered package. Furthermore, they do have the online (for automation purposes) "timestamp" and "release" keys, and a new release is timestamped. Even though they do not have the (presumed) offline "targets" keys, they do tamper anyway with the "targets" TUF metadata for FooBar:
+Now, suppose the attackers on PyPI tamper with the FooBar 0.1 package, and update the FooBar simple index with the correct hash of the tampered package. Furthermore, they do have the online (for automation purposes) "timestamp" and "release" keys, and a new release is timestamped. Even though they do not have the (presumed) offline "targets" keys, they do tamper anyway with the "targets" TUF metadata for FooBar:
 
 ```bash
 # POINT TO UPDATED REPOSITORY WITH TAMPERED TUF METADATA.
