@@ -1,7 +1,7 @@
 # Table of contents
 
-## [Replay and freeze attacks](#replay-and-freeze-attacks-1)
-## [Arbitrary package attacks](#arbitrary-package-attacks-1)
+## [Replay and freeze attacks](Test-pip-security-without-and-with-TUF#replay-and-freeze-attacks-1)
+## [Arbitrary package attacks](Test-pip-security-without-and-with-TUF#arbitrary-package-attacks-1)
 
 # Replay and freeze attacks
 
