@@ -1,6 +1,4 @@
-# Arbitrary package attacks
-
-## pip without TUF
+# pip without TUF
 
 Set up the virtual environment:
 
@@ -28,7 +26,7 @@ Successfully installed FooBar
 Cleaning up...
 ```
 
-## pip with TUF
+# pip with TUF
 
 Set up the virtual environment:
 
