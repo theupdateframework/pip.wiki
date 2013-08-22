@@ -204,3 +204,109 @@ Storing complete log in /home/trishank/.pip/pip.log
 $ sudo ntpdate-debian 
 20 Aug 14:28:15 ntpdate[6324]: step time server 91.189.94.4 offset -11511129.733717 sec
 ```
+
+# Arbitrary package attacks
+
+## pip without TUF
+
+Set up the virtual environment:
+
+```bash
+$ cd  /tmp
+$ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1.tar.gz
+$ tar xvfz virtualenv-1.10.1.tar.gz
+$ python virtualenv-1.10.1/virtualenv.py --no-site-packages pip-without-tuf
+$ source pip-without-tuf/bin/activate
+```
+
+First, suppose the attackers on PyPI tamper with the FooBar 0.1 package, and update the FooBar simple index to show the hash of the tampered package:
+
+```bash
+$ pip install FooBar --index-url http://trishank.poly.edu/arbitrary-package/repository.intact-metadata/targets/simple/
+Downloading/unpacking FooBar
+  Downloading FooBar-0.1.tar.gz
+  Running setup.py egg_info for package FooBar
+    
+Installing collected packages: FooBar
+  Running setup.py install for FooBar
+    TAMPERED FooBar 0.1
+    
+Successfully installed FooBar
+Cleaning up...
+```
+
+## pip with TUF
+
+Set up the virtual environment:
+
+```bash
+$ cd /tmp
+$ python virtualenv-1.10.1/virtualenv.py --no-site-packages pip-with-tuf
+$ source pip-with-tuf/bin/activate
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/path_hash_prefix.zip
+$ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
+```
+
+First, suppose the attackers on PyPI tamper with the FooBar 0.1 package, and update the FooBar simple index to show the hash of the tampered package. However, since they do not have the (presumed) offline "targets" keys, they do not tamper with the TUF metadata for FooBar:
+
+```bash
+# POINT TO REPOSITORY WITH INTACT TUF METADATA.
+$ curl http://trishank.poly.edu/arbitrary-package/repository.intact-metadata/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   553  100   553    0     0   537k      0 --:--:-- --:--:-- --:--:--  540k
+
+$ pip install FooBar
+[2013-08-22 16:58:13,306 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
+Downloading/unpacking FooBar
+[2013-08-22 16:58:13,307 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
+[2013-08-22 16:58:13,308 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
+[2013-08-22 16:58:13,310 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/arbitrary-package/repository.intact-metadata/metadata/timestamp.txt
+[2013-08-22 16:58:13,315 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/arbitrary-package/repository.intact-metadata/metadata/release.txt
+[2013-08-22 16:58:13,316 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 982580753282b611078946489a3775dc3643fd9538bf466eacb5994fe05c1dad
+[2013-08-22 16:58:13,317 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/arbitrary-package/repository.intact-metadata/metadata/targets.txt
+[2013-08-22 16:58:13,318 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: a4fc8a9174d862f54a5b1c86835c4d2d1bd13d5ee275cb363a6b0bf8d18caa98
+[2013-08-22 16:58:13,320 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/arbitrary-package/repository.intact-metadata/targets/simple/FooBar/index.html
+[2013-08-22 16:58:13,321 UTC] [tuf.download] [ERROR][download_url_to_tempfileobj:414@download.py] Hashes do not match. Expected 35b9732ec8c575104e5b9d34bf59323707addc2d25322220e0a9ae8bba5f054c got 8f387cb0c77f560bfe140ed10edd989b93eededdafb4dec90bd2ce92e9f3587d
+[2013-08-22 16:58:13,321 UTC] [tuf] [WARNING][download_target:2086@updater.py] Download failed from http://trishank.poly.edu/arbitrary-package/repository.intact-metadata/targets/simple/FooBar/index.html.
+Cleaning up...
+[2013-08-22 16:58:13,321 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
+Exception:
+Traceback (most recent call last):
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/basecommand.py", line 134, in main
+    status = self.run(options, args)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 245, in run
+    requirement_set.prepare_files(finder, force_root_egg_info=self.bundle, bundle=self.bundle)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/req.py", line 1085, in prepare_files
+    url = finder.find_requirement(req_to_install, upgrade=self.upgrade)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 201, in find_requirement
+    page = self._get_page(main_index_url, req)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 554, in _get_page
+    return HTMLPage.get_page(link, req, cache=self.cache)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 671, in get_page
+    resp = urlopen(url)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/__init__.py", line 332, in wrapper
+    return updater.open(url, data=data)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 133, in open
+    filename, headers = self.retrieve(url, data=data)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 168, in retrieve
+    temporary_directory, temporary_filename = self.download_target(target_filepath)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 80, in download_target
+    self.updater.download_target(updated_target, destination_directory)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 2091, in download_target
+    raise tuf.DownloadError('No download locations known.')
+DownloadError: No download locations known.
+
+Storing complete log in /home/trishank/.pip/pip.log
+```
+
+Now, suppose the attackers on PyPI tamper with the FooBar 0.1 package, and update the FooBar simple index to show the hash of the tampered package. Even though they do not have the (presumed) offline "targets" keys, they do tamper anyway with the TUF metadata for FooBar:
+
+```bash
+# POINT TO REPOSITORY WITH TAMPERED TUF METADATA.
+$ curl http://trishank.poly.edu/arbitrary-package/repository.tampered-metadata/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json 
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   555  100   555    0     0   292k      0 --:--:-- --:--:-- --:--:--  541k
+
+$ pip install FooBar
+```
