@@ -1,6 +1,4 @@
-# Replay and freeze attacks
-
-## pip without TUF
+# pip without TUF
 
 Set up the virtual environment:
 
@@ -48,7 +46,7 @@ Cleaning up...
 $ sudo ntpdate-debian
 ```
 
-## pip with TUF
+# pip with TUF
 
 Set up the virtual environment:
 
