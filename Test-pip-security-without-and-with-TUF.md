@@ -1,3 +1,8 @@
+# Table of contents
+
+## [Replay and freeze attacks](#replay-and-freeze-attacks-1)
+## [Arbitrary package attacks](#arbitrary-package-attacks-1)
+
 # Replay and freeze attacks
 
 ## pip without TUF
