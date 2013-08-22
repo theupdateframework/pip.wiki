@@ -1,0 +1,45 @@
+Set up the virtual environment:
+
+```bash
+$ cd  /tmp
+$ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1.tar.gz
+$ tar xvfz virtualenv-1.10.1.tar.gz
+$ python virtualenv-1.10.1/virtualenv.py --no-site-packages pip-without-tuf
+$ source pip-without-tuf/bin/activate
+```
+
+First, suppose the attackers on PyPI show you the current FooBar (0.2):
+
+```bash
+$ pip install FooBar --index-url http://trishank.poly.edu/replay/repository.current/targets/simple/
+Downloading/unpacking FooBar
+  Downloading FooBar-0.2.tar.gz
+  Running setup.py egg_info for package FooBar
+    Installing collected packages: FooBar
+  Running setup.py install for FooBar
+    FooBar 0.2
+    Successfully installed FooBar
+Cleaning up...
+```
+
+Now, when you try to upgrade FooBar, suppose the attackers on PyPI replay previous FooBar (0.1.):
+
+```bash
+$ pip install FooBar --upgrade --index-url http://trishank.poly.edu/replay/repository.previous/targets/simple/
+Requirement already up-to-date: FooBar in ./pipwithouttuf/lib/python2.7/site-packages
+Cleaning up...
+```
+
+Finally, when you try to upgrade FooBar, suppose the attackers on PyPI froze the current FooBar (0.2):
+
+```bash
+# Fast-forward system clock to the future.
+$ sudo date --set="Jan 1 00:00:01 UTC 2014"
+
+$ pip install FooBar --upgrade --index-url http://trishank.poly.edu/replay/repository.current/targets/simple/
+Requirement already up-to-date: FooBar in ./pip-without-tuf/lib/python2.7/site-packages
+Cleaning up...
+
+# Return system clock to a current time.
+$ sudo ntpdate-debian
+```
