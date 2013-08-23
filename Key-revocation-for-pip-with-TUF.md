@@ -73,7 +73,7 @@ Cleaning up...
 
 The FooBar simple index and packages have not changed, so the package is not updated, but the new FooBar metadata is accepted with the new key.
 
-Finally, suppose the revoked key tries to sign for FooBar. We then try upgrading FooBar:
+Finally, suppose that only the revoked key tries to sign for FooBar. We then try upgrading FooBar:
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
