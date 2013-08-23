@@ -109,4 +109,4 @@ MetadataNotAvailableError: Metadata for 'targets' could not be updated: Unable t
 Storing complete log in /home/trishank/.pip/pip.log
 ```
 
-Developers must take care to ensure that their target-signing keys are properly secured. Ideally, target-signing keys should be offline, and a sufficiently high number of these keys should be required as a threshold for signing targets metadata.
+Developers must take care to ensure that their target-signing keys are properly secured. Ideally, target-signing keys should be stored offline and isolated from each other, and a sufficiently high number of these keys should be required as a threshold for signing targets metadata.
