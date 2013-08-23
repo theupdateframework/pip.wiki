@@ -10,7 +10,7 @@ $ pip install --upgrade https://github.com/theupdateframework/tuf/archive/path_h
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
 ```
 
-First, let us downloaded the current FooBar package from a delegated role with a trusted key:
+First, let us download the current FooBar package from a delegated role:
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
