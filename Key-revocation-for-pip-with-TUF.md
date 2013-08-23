@@ -47,7 +47,7 @@ Cleaning up...
 [2013-08-23 19:07:49,024 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 ```
 
-Now, we revoke the previous key for FooBar, and delegate all FooBar keys to a new key instead. Then, we try upgrading FooBar:
+Now, we revoke the previous key for FooBar, and delegate all FooBar keys to a new key instead. The FooBar metadata is signed by only the new key, and not the revoked key. (It would not be a problem for the revoked key to sign FooBar metadata; TUF would only try to look for signatures by the correct keys.) Then, we try upgrading FooBar:
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
@@ -71,7 +71,9 @@ Cleaning up...
 [2013-08-23 19:10:04,066 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 ```
 
-Finally, suppose the revoked key tries to sign for FooBar. We try upgrading FooBar:
+The FooBar simple index and packages have not changed, so the package is not updated, but the new FooBar metadata is accepted with the new key.
+
+Finally, suppose the revoked key tries to sign for FooBar. We then try upgrading FooBar:
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
@@ -124,3 +126,5 @@ MetadataNotAvailableError: Metadata for u'targets/FooBar' could not be updated: 
 
 Storing complete log in /home/trishank/.pip/pip.log
 ```
+
+This FooBar metadata, which has only been signed by the revoked key and not the new key, is correctly rejected; therefore, no attempt is made to upgrade the FooBar package.
