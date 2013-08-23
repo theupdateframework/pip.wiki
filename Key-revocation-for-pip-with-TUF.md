@@ -47,7 +47,7 @@ Cleaning up...
 [2013-08-23 19:07:49,024 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 ```
 
-Now, we revoke the previous key for FooBar, and delegate all FooBar keys to a new key instead. The FooBar metadata is signed by only the new key, and not the revoked key. (It would not be a problem for the revoked key to sign FooBar metadata; TUF would only try to look for signatures by the correct keys.) Then, we try upgrading FooBar:
+Now, we revoke the previous key for FooBar, and delegate all FooBar targets to a new key instead. The FooBar metadata is signed by only the new key, and not the revoked key. (It would not be a problem for the revoked key to sign FooBar metadata; TUF would only try to look for signatures by the correct keys.) Then, we try upgrading FooBar:
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
