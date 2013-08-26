@@ -9,4 +9,4 @@
 * In Nov 2010, savannah.gnu.org announced that [user accounts were compromised](https://savannah.gnu.org/maintenance/Compromise2010/).
 * In Apr 2010, Apache.org announced a [security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_04_09_2010).
 * In Aug 2009, Apache.org announced a [security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_downtime_report).
-* In 2003, Debian.org announced that its [servers were compromised](http://www.debian.org/News/2003/20031202).
+* In Nov 2003, Debian.org announced that its [servers were compromised](http://www.debian.org/News/2003/20031202).
