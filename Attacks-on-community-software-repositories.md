@@ -4,6 +4,7 @@
 * In Sept 2012, a SourceForge.net mirror was caught serving [corrupted copies of the phpMyAdmin package](https://sourceforge.net/blog/phpmyadmin-back-door/).
 * In Jul 2012, the Debian.org wiki was [attacked](https://wiki.debian.org/DebianWiki/SecurityIncident2012).
 * In Jun 2012, Microsoft announced [a man-in-the-middle attack on the Windows Update infrastructure](http://blogs.technet.com/b/msrc/archive/2012/06/04/security-advisory-2718704-update-to-phased-mitigation-strategy.aspx).
+* In Mar 2012, [GitHub was exploited to allow unauthorized access to repositories](https://github.com/blog/1068-public-key-security-vulnerability-and-mitigation).
 * In Aug 2011, kernel.org announced that the [main kernel.org server was compromised by an unknown intruder](http://www.linuxfoundation.org/news-media/blogs/browse/2011/08/cracking-kernelorg). 
 * In Jan 2011, Fedora.org announced a [security intrusion in its infrastructure](https://lists.fedoraproject.org/pipermail/announce/2011-January/002911.html).
 * In Nov 2010, savannah.gnu.org announced that [user accounts were compromised](https://savannah.gnu.org/maintenance/Compromise2010/).
