@@ -1,11 +1,12 @@
-* On Jan 30 2013, RubyGems.org was hit with a [rogue code execution vulnerability](http://blog.rubygems.org/2013/01/31/data-verification.html).
-* On Jan 5 2013, the Python.org wiki was [attacked](http://wiki.python.org/moin/WikiAttack2013).
-* On Sept 25 2012, a SourceForge.net Korean mirror was caught serving [corrupted copies of the phpMyAdmin package](https://sourceforge.net/blog/phpmyadmin-back-door/).
-* On Jul 25 2012, the Debian.org wiki was [attacked](https://wiki.debian.org/DebianWiki/SecurityIncident2012).
+* In Jan 2013, RubyGems.org was hit with a [rogue code execution vulnerability](http://blog.rubygems.org/2013/01/31/data-verification.html).
+* In Jun 2013, [attackers intruded Opera infrastructure and stole a signing certificate with which to sign malware](http://my.opera.com/securitygroup/blog/2013/06/26/opera-infrastructure-attack).
+* In Jan 2013, the Python.org wiki was [attacked](http://wiki.python.org/moin/WikiAttack2013).
+* In Sept 2012, a SourceForge.net Korean mirror was caught serving [corrupted copies of the phpMyAdmin package](https://sourceforge.net/blog/phpmyadmin-back-door/).
+* In Jul 2012, the Debian.org wiki was [attacked](https://wiki.debian.org/DebianWiki/SecurityIncident2012).
 * In Jun 2012, Microsoft announced [a man-in-the-middle attack on the Windows Update infrastructure](http://blogs.technet.com/b/msrc/archive/2012/06/04/security-advisory-2718704-update-to-phased-mitigation-strategy.aspx).
 * In Aug 2011, kernel.org announced that the [main kernel.org server was compromised by an unknown intruder](http://www.linuxfoundation.org/news-media/blogs/browse/2011/08/cracking-kernelorg). 
 * In Jan 2011, Fedora.org announced a [security intrusion in its infrastructure](https://lists.fedoraproject.org/pipermail/announce/2011-January/002911.html).
 * In Nov 2010, savannah.gnu.org announced that [user accounts were compromised](https://savannah.gnu.org/maintenance/Compromise2010/).
 * In Apr 2010, Apache.org announced a [security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_04_09_2010).
 * In Aug 2009, Apache.org announced a [security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_downtime_report).
-In 2003, Debian.org announced that its [servers were compromised](http://www.debian.org/News/2003/20031202).
+* In 2003, Debian.org announced that its [servers were compromised](http://www.debian.org/News/2003/20031202).
