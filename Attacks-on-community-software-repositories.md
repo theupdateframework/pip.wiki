@@ -1,7 +1,7 @@
 * In Jan 2013, RubyGems.org was hit with a [rogue code execution vulnerability](http://blog.rubygems.org/2013/01/31/data-verification.html).
-* In Jun 2013, [attackers intruded Opera infrastructure and stole a signing certificate with which to sign malware](http://my.opera.com/securitygroup/blog/2013/06/26/opera-infrastructure-attack).
+* In Jun 2013, [the Opera infrastructure was attacked and a signing certificate was used to sign malware](http://my.opera.com/securitygroup/blog/2013/06/26/opera-infrastructure-attack).
 * In Jan 2013, the Python.org wiki was [attacked](http://wiki.python.org/moin/WikiAttack2013).
-* In Sept 2012, a SourceForge.net Korean mirror was caught serving [corrupted copies of the phpMyAdmin package](https://sourceforge.net/blog/phpmyadmin-back-door/).
+* In Sept 2012, a SourceForge.net mirror was caught serving [corrupted copies of the phpMyAdmin package](https://sourceforge.net/blog/phpmyadmin-back-door/).
 * In Jul 2012, the Debian.org wiki was [attacked](https://wiki.debian.org/DebianWiki/SecurityIncident2012).
 * In Jun 2012, Microsoft announced [a man-in-the-middle attack on the Windows Update infrastructure](http://blogs.technet.com/b/msrc/archive/2012/06/04/security-advisory-2718704-update-to-phased-mitigation-strategy.aspx).
 * In Aug 2011, kernel.org announced that the [main kernel.org server was compromised by an unknown intruder](http://www.linuxfoundation.org/news-media/blogs/browse/2011/08/cracking-kernelorg). 
