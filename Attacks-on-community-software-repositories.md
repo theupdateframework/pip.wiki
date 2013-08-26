@@ -1,0 +1,3 @@
+* RubyGems.org was hit with a [rogue code execution vulnerability](http://blog.rubygems.org/2013/01/31/data-verification.html) on Jan 30 2013.
+* The Python.org wiki was [attacked](http://wiki.python.org/moin/WikiAttack2013) on Jan 5 2013.
+* On Sept 25 2012, a SourceForge.net Korean mirror was caught serving [corrupted copies of the phpMyAdmin package](https://sourceforge.net/blog/phpmyadmin-back-door/).
