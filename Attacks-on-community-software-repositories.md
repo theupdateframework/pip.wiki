@@ -1,15 +1,16 @@
+* In Jul 2013, [Ubuntu Forums was compromised and yielded the usernames, email addresses, and salted and hashed passwords of 1.82 million users](http://blog.canonical.com/2013/07/30/ubuntu-forums-are-back-up-and-a-post-mortem/).
 * In Jun 2013, [the Opera infrastructure was attacked and a signing certificate was used to sign malware](http://my.opera.com/securitygroup/blog/2013/06/26/opera-infrastructure-attack).
-* In Jan 2013, RubyGems.org was hit with a [rogue code execution vulnerability](http://blog.rubygems.org/2013/01/31/data-verification.html).
-* In Jan 2013, the Python.org wiki was [attacked](http://wiki.python.org/moin/WikiAttack2013).
-* In Sept 2012, a SourceForge.net mirror was caught serving [corrupted copies of the phpMyAdmin package](https://sourceforge.net/blog/phpmyadmin-back-door/).
-* In Jul 2012, the Debian.org wiki was [attacked](https://wiki.debian.org/DebianWiki/SecurityIncident2012).
-* In Jun 2012, Microsoft announced [a man-in-the-middle attack on the Windows Update infrastructure](http://blogs.technet.com/b/msrc/archive/2012/06/04/security-advisory-2718704-update-to-phased-mitigation-strategy.aspx).
+* In Jan 2013, [RubyGems.org was hit with a rogue code execution vulnerability](http://blog.rubygems.org/2013/01/31/data-verification.html).
+* In Jan 2013, [the Python.org wiki was attacked](http://wiki.python.org/moin/WikiAttack2013).
+* In Sept 2012, [a SourceForge.net mirror was caught serving corrupted copies of the phpMyAdmin package](https://sourceforge.net/blog/phpmyadmin-back-door/).
+* In Jul 2012, [the Debian.org wiki was attacked](https://wiki.debian.org/DebianWiki/SecurityIncident2012).
+* In Jun 2012, [Microsoft announced a man-in-the-middle attack on the Windows Update infrastructure](http://blogs.technet.com/b/msrc/archive/2012/06/04/security-advisory-2718704-update-to-phased-mitigation-strategy.aspx).
 * In Mar 2012, [GitHub was exploited to allow unauthorized access to repositories](https://github.com/blog/1068-public-key-security-vulnerability-and-mitigation).
-* In Aug 2011, kernel.org announced that the [main kernel.org server was compromised by an unknown intruder](http://www.linuxfoundation.org/news-media/blogs/browse/2011/08/cracking-kernelorg). 
-* In Jan 2011, Fedora.org announced a [security intrusion in its infrastructure](https://lists.fedoraproject.org/pipermail/announce/2011-January/002911.html).
-* In Nov 2010, savannah.gnu.org announced that [user accounts were compromised](https://savannah.gnu.org/maintenance/Compromise2010/).
+* In Aug 2011, [kernel.org announced that the main kernel.org server was compromised by an unknown intruder](http://www.linuxfoundation.org/news-media/blogs/browse/2011/08/cracking-kernelorg). 
+* In Jan 2011, [Fedora.org announced a security intrusion in its infrastructure](https://lists.fedoraproject.org/pipermail/announce/2011-January/002911.html).
+* In Nov 2010, [savannah.gnu.org announced that user accounts were compromised](https://savannah.gnu.org/maintenance/Compromise2010/).
 * In Aug 2010, [evilgrade was presented at DEF CON 18 to show how easy it was to automatically exploit the update processes of applications such as Java, Winzip, Winamp, OpenOffice, iTunes, Quicktime, Safari, and more](https://www.defcon.org/images/defcon-18/dc-18-presentations/Amato-Kirschabum/DEFCON-18-Amato-Kirschabum-Evilgrade.pdf).
-* In Apr 2010, Apache.org announced a [security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_04_09_2010).
-* In Aug 2009, Apache.org announced a [security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_downtime_report).
+* In Apr 2010, [Apache.org announced a security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_04_09_2010).
+* In Aug 2009, [Apache.org announced a security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_downtime_report).
 * In Oct 2008, [Cappos et al. demonstrated attacks on package managers such as APT, APT-RPM, Pacman, Portage, Slaktool, rmpi, YaST, YUM and ports](https://isis.poly.edu/~jcappos/papers/cappos_mirror_ccs_08.pdf).
-* In Nov 2003, Debian.org announced that its [servers were compromised](http://www.debian.org/News/2003/20031202).
+* In Nov 2003, [Debian.org announced that its servers were compromised](http://www.debian.org/News/2003/20031202).
