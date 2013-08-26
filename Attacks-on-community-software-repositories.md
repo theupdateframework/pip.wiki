@@ -11,4 +11,5 @@
 * In Aug 2010, [evilgrade was presented at DEF CON 18 to show how easy it was to automatically exploit the update processes of applications such as Java, Winzip, Winamp, OpenOffice, iTunes, Quicktime, Safari, and more](https://www.defcon.org/images/defcon-18/dc-18-presentations/Amato-Kirschabum/DEFCON-18-Amato-Kirschabum-Evilgrade.pdf).
 * In Apr 2010, Apache.org announced a [security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_04_09_2010).
 * In Aug 2009, Apache.org announced a [security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_downtime_report).
+* In Oct 2008, [Cappos et al. demonstrated attacks on package managers such as APT, APT-RPM, Pacman, Portage, Slaktool, rmpi, YaST, YUM and ports](https://isis.poly.edu/~jcappos/papers/cappos_mirror_ccs_08.pdf).
 * In Nov 2003, Debian.org announced that its [servers were compromised](http://www.debian.org/News/2003/20031202).
