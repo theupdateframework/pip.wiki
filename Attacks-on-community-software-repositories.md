@@ -8,7 +8,7 @@
 * In Jun 2012, [Microsoft announced a man-in-the-middle attack on the Windows Update infrastructure](http://blogs.technet.com/b/msrc/archive/2012/06/04/security-advisory-2718704-update-to-phased-mitigation-strategy.aspx).
 * In Mar 2012, [GitHub was exploited to allow unauthorized access to repositories](https://github.com/blog/1068-public-key-security-vulnerability-and-mitigation).
 * In Aug 2011, [kernel.org announced that the main kernel.org server was compromised by an unknown intruder](http://www.linuxfoundation.org/news-media/blogs/browse/2011/08/cracking-kernelorg).
-In Jun 2011, [intruders committed malicious code to the WordPress.org plugin repository](http://wordpress.org/news/2011/06/passwords-reset/).
+* In Jun 2011, [intruders committed malicious code to the WordPress.org plugin repository](http://wordpress.org/news/2011/06/passwords-reset/).
 * In Mar 2011, [the wiki.php.net box was compromised and the attackers were able to collect wiki account credentials](http://www.php.net/archive/2011.php#id2011-03-19-1).
 * In Jan 2011, [the Fedora project announced a security intrusion in its infrastructure](https://lists.fedoraproject.org/pipermail/announce/2011-January/002911.html).
 * In Dec 2010, [a developer account was compromised to commit code to the PHP project](http://bjori.blogspot.com/2010/12/php-project-and-code-review.html).
