@@ -17,4 +17,6 @@
 * In Aug 2008, the [Fedora](https://www.redhat.com/archives/fedora-announce-list/2008-August/msg00012.html) project and [Red Hat](http://rhn.redhat.com/errata/RHSA-2008-0855.html) reported intrusions of their infrastructure.
 * In Mar 2004, [GNOME.org reported intrusions of its infrastructure](https://mail.gnome.org/archives/gnome-announce-list/2004-March/msg00113.html).
 * In Dec 2003, [Gentoo.org announced that one of its rsync rotation servers was compromised](http://www.gentoo.org/security/en/glsa/glsa-200312-01.xml).
+* In Dec 2003, [savannah.gnu.org suffered a compromise of its infrastructure](https://savannah.gnu.org/forum/forum.php?forum_id=2752).
+* In Nov 2003, [an attempt was made to introduce a backdoor to the Linux kernel](http://lkml.indiana.edu/hypermail/linux/kernel/0311.0/0621.html).
 * In Nov 2003, [Debian.org announced that its servers were compromised](http://www.debian.org/News/2003/20031202).
