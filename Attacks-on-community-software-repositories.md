@@ -6,8 +6,10 @@
 * In Jul 2012, [the Debian.org wiki was attacked](https://wiki.debian.org/DebianWiki/SecurityIncident2012).
 * In Jun 2012, [Microsoft announced a man-in-the-middle attack on the Windows Update infrastructure](http://blogs.technet.com/b/msrc/archive/2012/06/04/security-advisory-2718704-update-to-phased-mitigation-strategy.aspx).
 * In Mar 2012, [GitHub was exploited to allow unauthorized access to repositories](https://github.com/blog/1068-public-key-security-vulnerability-and-mitigation).
-* In Aug 2011, [kernel.org announced that the main kernel.org server was compromised by an unknown intruder](http://www.linuxfoundation.org/news-media/blogs/browse/2011/08/cracking-kernelorg). 
+* In Aug 2011, [kernel.org announced that the main kernel.org server was compromised by an unknown intruder](http://www.linuxfoundation.org/news-media/blogs/browse/2011/08/cracking-kernelorg).
+* In Mar 2011, [the wiki.php.net box was compromised and the attackers were able to collect wiki account credentials](http://www.php.net/archive/2011.php#id2011-03-19-1).
 * In Jan 2011, [the Fedora project announced a security intrusion in its infrastructure](https://lists.fedoraproject.org/pipermail/announce/2011-January/002911.html).
+* In Dec 2010, [a developer account was compromised to commit code to the PHP project](http://bjori.blogspot.com/2010/12/php-project-and-code-review.html).
 * In Nov 2010, [savannah.gnu.org announced that user accounts were compromised](https://savannah.gnu.org/maintenance/Compromise2010/).
 * In Nov 2010, [the main ProFTPD.org distribution server was hacked to serve a compromised version of its package](https://forums.proftpd.org/smf/index.php?topic=5206.0).
 * In Aug 2010, [evilgrade was presented at DEF CON 18 to show how easy it was to automatically exploit the update processes of applications such as Java, Winzip, Winamp, OpenOffice, iTunes, Quicktime, Safari, and more](https://www.defcon.org/images/defcon-18/dc-18-presentations/Amato-Kirschabum/DEFCON-18-Amato-Kirschabum-Evilgrade.pdf).
