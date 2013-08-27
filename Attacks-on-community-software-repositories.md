@@ -3,10 +3,12 @@
 * In Jan 2013, [RubyGems.org was hit with a rogue code execution vulnerability](http://blog.rubygems.org/2013/01/31/data-verification.html).
 * In Jan 2013, [the Python.org wiki was attacked](http://wiki.python.org/moin/WikiAttack2013).
 * In Nov 2012, [the FreeBSD.org infrastructure was attacked and allowed for the compromise of third-party packages](http://www.freebsd.org/news/2012-compromise.html).
-* In Sept 2012, [a SourceForge.net mirror was caught serving corrupted copies of the phpMyAdmin package](https://sourceforge.net/blog/phpmyadmin-back-door/).
+* In Sep 2012, [a SourceForge.net mirror was caught serving corrupted copies of the phpMyAdmin package](https://sourceforge.net/blog/phpmyadmin-back-door/).
+* In Sep 2012, [Adobe revoked a code signing certificate used to sign malicious utilities](http://blogs.adobe.com/conversations/2012/09/adobe-to-revoke-code-signing-certificate.html).
 * In Jul 2012, [the Debian.org wiki was attacked](https://wiki.debian.org/DebianWiki/SecurityIncident2012).
 * In Jun 2012, [Microsoft announced a man-in-the-middle attack on the Windows Update infrastructure](http://blogs.technet.com/b/msrc/archive/2012/06/04/security-advisory-2718704-update-to-phased-mitigation-strategy.aspx).
 * In Mar 2012, [GitHub was exploited to allow unauthorized access to repositories](https://github.com/blog/1068-public-key-security-vulnerability-and-mitigation).
+* In Feb 2012, [the Horde project discovered remote execution backdoors introduced in their software after an intrusion](http://dev.horde.org/h/jonah/stories/view.php?channel_id=1&id=155).
 * In Aug 2011, [kernel.org announced that the main kernel.org server was compromised by an unknown intruder](http://www.linuxfoundation.org/news-media/blogs/browse/2011/08/cracking-kernelorg).
 * In Jun 2011, [intruders committed malicious code to the WordPress.org plugin repository](http://wordpress.org/news/2011/06/passwords-reset/).
 * In Mar 2011, [the wiki.php.net box was compromised and the attackers were able to collect wiki account credentials](http://www.php.net/archive/2011.php#id2011-03-19-1).
@@ -15,6 +17,7 @@
 * In Nov 2010, [savannah.gnu.org announced that user accounts were compromised](https://savannah.gnu.org/maintenance/Compromise2010/).
 * In Nov 2010, [the main ProFTPD.org distribution server was hacked to serve a compromised version of its package](https://forums.proftpd.org/smf/index.php?topic=5206.0).
 * In Aug 2010, [evilgrade was presented at DEF CON 18 to show how easy it was to automatically exploit the update processes of applications such as Java, Winzip, Winamp, OpenOffice, iTunes, Quicktime, Safari, and more](https://www.defcon.org/images/defcon-18/dc-18-presentations/Amato-Kirschabum/DEFCON-18-Amato-Kirschabum-Evilgrade.pdf).
+* In Jun 2010, [the UnrealIRCd project discovered backdoors introduced to their software](http://forums.unrealircd.com/viewtopic.php?t=6562).
 * In Apr 2010, [Apache.org announced a security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_04_09_2010).
 * In Aug 2009, [Apache.org announced a security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_downtime_report).
 * In Oct 2008, [Cappos et al. demonstrated attacks on package managers such as APT, APT-RPM, Pacman, Portage, Slaktool, rmpi, YaST, YUM and ports](https://isis.poly.edu/~jcappos/papers/cappos_mirror_ccs_08.pdf).
