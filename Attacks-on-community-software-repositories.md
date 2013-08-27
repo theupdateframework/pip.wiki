@@ -7,10 +7,14 @@
 * In Jun 2012, [Microsoft announced a man-in-the-middle attack on the Windows Update infrastructure](http://blogs.technet.com/b/msrc/archive/2012/06/04/security-advisory-2718704-update-to-phased-mitigation-strategy.aspx).
 * In Mar 2012, [GitHub was exploited to allow unauthorized access to repositories](https://github.com/blog/1068-public-key-security-vulnerability-and-mitigation).
 * In Aug 2011, [kernel.org announced that the main kernel.org server was compromised by an unknown intruder](http://www.linuxfoundation.org/news-media/blogs/browse/2011/08/cracking-kernelorg). 
-* In Jan 2011, [Fedora.org announced a security intrusion in its infrastructure](https://lists.fedoraproject.org/pipermail/announce/2011-January/002911.html).
+* In Jan 2011, [the Fedora project announced a security intrusion in its infrastructure](https://lists.fedoraproject.org/pipermail/announce/2011-January/002911.html).
 * In Nov 2010, [savannah.gnu.org announced that user accounts were compromised](https://savannah.gnu.org/maintenance/Compromise2010/).
+* In Nov 2010, [the main ProFTPD.org distribution server was hacked to serve a compromised version of its package](https://forums.proftpd.org/smf/index.php?topic=5206.0).
 * In Aug 2010, [evilgrade was presented at DEF CON 18 to show how easy it was to automatically exploit the update processes of applications such as Java, Winzip, Winamp, OpenOffice, iTunes, Quicktime, Safari, and more](https://www.defcon.org/images/defcon-18/dc-18-presentations/Amato-Kirschabum/DEFCON-18-Amato-Kirschabum-Evilgrade.pdf).
 * In Apr 2010, [Apache.org announced a security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_04_09_2010).
 * In Aug 2009, [Apache.org announced a security intrusion in its infrastructure](https://blogs.apache.org/infra/entry/apache_org_downtime_report).
 * In Oct 2008, [Cappos et al. demonstrated attacks on package managers such as APT, APT-RPM, Pacman, Portage, Slaktool, rmpi, YaST, YUM and ports](https://isis.poly.edu/~jcappos/papers/cappos_mirror_ccs_08.pdf).
+* In Aug 2008, the [Fedora](https://www.redhat.com/archives/fedora-announce-list/2008-August/msg00012.html) project and [Red Hat](http://rhn.redhat.com/errata/RHSA-2008-0855.html) reported intrusions of their infrastructure.
+* In Mar 2004, [GNOME.org reported intrusions of its infrastructure](https://mail.gnome.org/archives/gnome-announce-list/2004-March/msg00113.html).
+* In Dec 2003, [Gentoo.org announced that one of its rsync rotation servers was compromised](http://www.gentoo.org/security/en/glsa/glsa-200312-01.xml).
 * In Nov 2003, [Debian.org announced that its servers were compromised](http://www.debian.org/News/2003/20031202).
