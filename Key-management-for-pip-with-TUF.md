@@ -129,7 +129,6 @@ Cleaning up...
 [2013-09-04 18:40:57,520 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 ```
 
-3. Package is promoted to recently-claimed and in good state.
 4. Package is in recently-claimed in tampered state and signed by recently-claimed.
 5. Package is promoted to claimed and in good state.
 6. Package is in claimed in tampered state but unsigned by claimed.
