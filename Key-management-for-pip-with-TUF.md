@@ -222,3 +222,84 @@ Cleaning up...
 ```
 
 In this case, the pip-with-TUF user trusted PyPI to provide secure metadata about which package-signing keys the developers of the FooBar package intended for the package. This delegation metadata is secure because the "claimed" targets role key is *offline*.
+
+Suppose that an attacker compromised PyPI and tampered with the TUF metadata for the FooBar package:
+
+```bash
+# POINT TO REPOSITORY WITH TAMPERED TARGETS AND TUF METADATA.
+$ curl http://trishank.poly.edu/key-management/repository.claimed.bad/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+
+$ pip install --upgrade FooBar
+[2013-09-08 21:44:34,503 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
+[2013-09-08 21:44:34,504 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
+[2013-09-08 21:44:34,504 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
+[2013-09-08 21:44:34,506 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.claimed.bad/metadata/timestamp.txt
+[2013-09-08 21:44:34,510 UTC] [tuf.download] [WARNING][_check_content_length:581@download.py] reported_length (927) < required_length (2048)
+[2013-09-08 21:44:34,510 UTC] [tuf.download] [WARNING][_check_downloaded_length:648@download.py] Downloaded 927 bytes, but expected 2048 bytes. There is a difference of 1121 bytes!
+[2013-09-08 21:44:34,513 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.claimed.bad/metadata/release.txt
+[2013-09-08 21:44:34,515 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 5728c49cc462e7fffc6645b2bd4c3c599903d9b0fc6f0b9ba6164b31c565dd48
+[2013-09-08 21:44:34,524 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.claimed.bad/metadata/targets/claimed/FooBar.txt
+[2013-09-08 21:44:34,526 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 4c170b79517a0784a0427c212601ddde2569246340a3d209dc1a0ffd1af1113b
+[2013-09-08 21:44:34,527 UTC] [tuf.client.updater] [ERROR][__get_file:920@updater.py] Download failed from http://trishank.poly.edu/key-management/repository.claimed.bad/metadata/targets/claimed/FooBar.txt.
+Traceback (most recent call last):
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 916, in __get_file
+    verify_file(file_object)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 841, in safely_verify_metadata_file
+    self.__verify_metadata_file(metadata_file_object, metadata_role)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 751, in __verify_metadata_file
+    raise tuf.BadSignatureError()
+BadSignatureError
+[2013-09-08 21:44:34,528 UTC] [tuf.client.updater] [ERROR][__get_file:930@updater.py] Failed to download targets/claimed/FooBar.txt: {u'http://trishank.poly.edu/key-management/repository.claimed.bad/metadata/targets/claimed/FooBar.txt': BadSignatureError()}
+Traceback (most recent call last):
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 916, in __get_file
+    verify_file(file_object)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 841, in safely_verify_metadata_file
+    self.__verify_metadata_file(metadata_file_object, metadata_role)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 751, in __verify_metadata_file
+    raise tuf.BadSignatureError()
+BadSignatureError
+[2013-09-08 21:44:34,528 UTC] [tuf.client.updater] [ERROR][_update_metadata_if_changed:1209@updater.py] Metadata for targets/claimed/FooBar could not be updated
+Cleaning up...
+[2013-09-08 21:44:34,528 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
+Exception:
+Traceback (most recent call last):
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/basecommand.py", line 134, in main
+    status = self.run(options, args)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 245, in run
+    requirement_set.prepare_files(finder, force_root_egg_info=self.bundle, bundle=self.bundle)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/req.py", line 1001, in prepare_files
+    req_to_install, self.upgrade)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 201, in find_requirement
+    page = self._get_page(main_index_url, req)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 554, in _get_page
+    return HTMLPage.get_page(link, req, cache=self.cache)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 671, in get_page
+    resp = urlopen(url)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/__init__.py", line 332, in wrapper
+    return updater.open(url, data=data)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 133, in open
+    filename, headers = self.retrieve(url, data=data)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 168, in retrieve
+    temporary_directory, temporary_filename = self.download_target(target_filepath)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 74, in download_target
+    targets = [self.updater.target(target_filepath)]
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 2004, in target
+    target = self._preorder_depth_first_walk(target_filepath)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 2070, in _preorder_depth_first_walk
+    self._refresh_targets_metadata(role_name, include_delegations=False)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 1763, in _refresh_targets_metadata
+    self._update_metadata_if_changed(rolename)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 1198, in _update_metadata_if_changed
+    compression=compression)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 1027, in _update_metadata
+    compression=compression)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 845, in safely_get_metadata_file
+    compression=compression)
+  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 931, in __get_file
+    raise tuf.NoWorkingMirrorError(file_mirror_errors)
+NoWorkingMirrorError: {u'http://trishank.poly.edu/key-management/repository.claimed.bad/metadata/targets/claimed/FooBar.txt': BadSignatureError()}
+
+Storing complete log in /home/trishank/.pip/pip.log
+```
+
+Finally, we see that the FooBar package is secure from attacks on the PyPI-with-TUF infrastructure because the "root", "targets", "targets/claimed", "targets/claimed/FooBar" keys are all offline.
