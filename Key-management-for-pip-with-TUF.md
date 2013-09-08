@@ -129,6 +129,49 @@ Cleaning up...
 [2013-09-04 18:40:57,520 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 ```
 
-4. Package is in recently-claimed in tampered state and signed by recently-claimed.
-5. Package is promoted to claimed and in good state.
-6. Package is in claimed in tampered state but unsigned by claimed.
+However, it is important to note that the "recently-claimed" does not offer less or more security than "unclaimed". "recently-claimed" allows for the continuous release of PyPI packages for which their respective developers have registered their own package-signing keys; therefore, the signing key for "recently-claimed", too, must remain online. Here is an example of an attacker who has compromised PyPI and modifies the delegation of the FooBar package in "recently-claimed":
+
+```bash
+# POINT TO REPOSITORY WITH TAMPERED TARGETS AND TUF METADATA.
+$ curl http://trishank.poly.edu/key-management/repository.recently-claimed.bad/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+
+$ pip install --upgrade FooBar
+[2013-09-08 20:26:24,467 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
+[2013-09-08 20:26:24,467 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
+[2013-09-08 20:26:24,468 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
+[2013-09-08 20:26:24,470 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.bad/metadata/timestamp.txt
+[2013-09-08 20:26:24,806 UTC] [tuf.download] [WARNING][_check_content_length:581@download.py] reported_length (926) < required_length (2048)
+[2013-09-08 20:26:24,807 UTC] [tuf.download] [WARNING][_check_downloaded_length:648@download.py] Downloaded 926 bytes, but expected 2048 bytes. There is a difference of 1122 bytes!
+[2013-09-08 20:26:24,811 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.bad/metadata/release.txt
+[2013-09-08 20:26:25,158 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 96af48fa9d37bde3fb3267dbe82c03f99f7c0008c440210141271f842a69bc89
+[2013-09-08 20:26:25,180 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.bad/metadata/targets/recently-claimed.txt
+[2013-09-08 20:26:25,507 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 3395408257c72acbef647ae8bcfa401ae2023dd1e353e7696316e670ba3859e3
+[2013-09-08 20:26:25,511 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.bad/metadata/targets/recently-claimed/FooBar.txt
+[2013-09-08 20:26:25,846 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: ac44b51fd9ff1fc3f433db4817699066e928e8bbc5ed7721143e1f4387cf40f2
+[2013-09-08 20:26:25,850 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.bad/targets/simple/FooBar/index.html
+[2013-09-08 20:26:26,186 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 2eb643ac7286de59490ca8cb49bdbb8a443f28a6764c5738e8888355c8933565
+Downloading/unpacking FooBar from https://pypi.python.org/packages/source/F/FooBar/FooBar-0.4.tar.gz#md5=5d21b9feebf2118d3e0916cbfce22176
+[2013-09-08 20:26:26,219 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
+[2013-09-08 20:26:26,220 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/packages/source/F/FooBar/FooBar-0.4.tar.gz
+[2013-09-08 20:26:26,220 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.bad/metadata/timestamp.txt
+[2013-09-08 20:26:26,526 UTC] [tuf.download] [WARNING][_check_content_length:581@download.py] reported_length (926) < required_length (2048)
+[2013-09-08 20:26:26,527 UTC] [tuf.download] [WARNING][_check_downloaded_length:648@download.py] Downloaded 926 bytes, but expected 2048 bytes. There is a difference of 1122 bytes!
+[2013-09-08 20:26:26,533 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.bad/targets/packages/source/F/FooBar/FooBar-0.4.tar.gz
+[2013-09-08 20:26:26,869 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 9e8b4cd413638d0c6bc1d8cd6dd31e5436c6781e24baf7aeb91734eeed7cb829
+  Downloading FooBar-0.4.tar.gz (unknown size): 548bytes downloaded
+  Running setup.py egg_info for package FooBar
+    
+Installing collected packages: FooBar
+  Found existing installation: FooBar 0.3
+    Uninstalling FooBar:
+      Successfully uninstalled FooBar
+  Running setup.py install for FooBar
+    TAMPERED FooBar 0.4
+    
+Successfully installed FooBar
+Cleaning up...
+[2013-09-08 20:26:27,067 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
+```
+
+What is the point of "recently-claimed", then? It exists so that PyPI-with-TUF may continuously release packages for which developers have registered their own package-signing keys. Once in a while, PyPI-with-TUF will secure the delegations in "recently-claimed" by promoting them to the "claimed" targets role. Here is an example of downloading the FooBar package which has been promoted from the "recently-claimed" to the "claimed" targets role:
+
