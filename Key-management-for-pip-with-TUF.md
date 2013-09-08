@@ -6,7 +6,7 @@ $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1
 $ tar xvfz virtualenv-1.10.1.tar.gz
 $ python virtualenv-1.10.1/virtualenv.py --no-site-packages pip-with-tuf
 $ source pip-with-tuf/bin/activate
-$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/path_hash_prefix.zip
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/demo2.zip
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
 ```
 
