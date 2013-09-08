@@ -182,4 +182,43 @@ Suppose that PyPI-with-TUF has promoted the FooBar package from "recently-claime
 $ curl http://trishank.poly.edu/key-management/repository.claimed.good/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install --upgrade FooBar
+[2013-09-08 21:22:01,056 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
+[2013-09-08 21:22:01,056 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
+[2013-09-08 21:22:01,057 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
+[2013-09-08 21:22:01,059 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.claimed.good/metadata/timestamp.txt
+[2013-09-08 21:22:01,063 UTC] [tuf.download] [WARNING][_check_content_length:581@download.py] reported_length (926) < required_length (2048)
+[2013-09-08 21:22:01,066 UTC] [tuf.download] [WARNING][_check_downloaded_length:648@download.py] Downloaded 926 bytes, but expected 2048 bytes. There is a difference of 1122 bytes!
+[2013-09-08 21:22:01,067 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.claimed.good/metadata/release.txt
+[2013-09-08 21:22:01,069 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 23629bd134d1484c4127be917dfce801da1f2b31c522c0332c1c5a5eee48bfe4
+[2013-09-08 21:22:01,071 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.claimed.good/metadata/targets.txt
+[2013-09-08 21:22:01,072 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: ca46ed97dff8149c25103f2cb7b247b1acf83909aed293cb42500e6992fdf442
+[2013-09-08 21:22:01,077 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.claimed.good/metadata/targets/claimed.txt
+[2013-09-08 21:22:01,078 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 532c2b2914c082263a870609cfdc5cf7924afaee595bfddcb457c211ed7a4dbf
+[2013-09-08 21:22:01,080 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.claimed.good/metadata/targets/claimed/FooBar.txt
+[2013-09-08 21:22:01,081 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: b7d86a2186fcb2f3806fa81e2ca3304a9519de0c9c54478fce1a6e3aeec77317
+[2013-09-08 21:22:01,083 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.claimed.good/targets/simple/FooBar/index.html
+[2013-09-08 21:22:01,084 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: af29a1f8e6fe80f861f203288a1bc3ac6208bd492d9bb2704cb7ea4806e8ac1a
+Downloading/unpacking FooBar from https://pypi.python.org/packages/source/F/FooBar/FooBar-0.5.tar.gz#md5=02ccbb78795c3671b7f3b856ec9a6951
+[2013-09-08 21:22:01,107 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
+[2013-09-08 21:22:01,107 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/packages/source/F/FooBar/FooBar-0.5.tar.gz
+[2013-09-08 21:22:01,107 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.claimed.good/metadata/timestamp.txt
+[2013-09-08 21:22:01,108 UTC] [tuf.download] [WARNING][_check_content_length:581@download.py] reported_length (926) < required_length (2048)
+[2013-09-08 21:22:01,108 UTC] [tuf.download] [WARNING][_check_downloaded_length:648@download.py] Downloaded 926 bytes, but expected 2048 bytes. There is a difference of 1122 bytes!
+[2013-09-08 21:22:01,111 UTC] [tuf.download] [INFO][_download_file:718@download.py] Downloading: http://trishank.poly.edu/key-management/repository.claimed.good/targets/packages/source/F/FooBar/FooBar-0.5.tar.gz
+[2013-09-08 21:22:01,112 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 019375c677e24587688c210df7478aaa1154cbbc6c7dcc48cbaf954821596a1a
+  Downloading FooBar-0.5.tar.gz (unknown size): 539bytes downloaded
+  Running setup.py egg_info for package FooBar
+    
+Installing collected packages: FooBar
+  Found existing installation: FooBar 0.4
+    Uninstalling FooBar:
+      Successfully uninstalled FooBar
+  Running setup.py install for FooBar
+    FooBar 0.5
+    
+Successfully installed FooBar
+Cleaning up...
+[2013-09-08 21:22:01,243 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 ```
+
+In this case, the pip-with-TUF user trusted PyPI to provide secure metadata about which package-signing keys the developers of the FooBar package intended for the package. This delegation metadata is secure because the "claimed" targets role key is *offline*.
