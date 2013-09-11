@@ -1,3 +1,5 @@
+**UPDATE**: As of September 10 2013, we are working on releasing a better version of TUF which will break these instructions. Stay tuned for more news soon.
+
 **NOTE**: We are running [a public TUF-secured PyPI mirror](http://mirror1.poly.edu) with our [automation for creating, updating and destroying a TUF-secured PyPI mirror](https://github.com/dachshund/pypi.updateframework.com). If the demonstration does not work as expected, please wait until the mirror updates itself and try again later. Also, the PyPI mirror is not being kept continuously up-to-date (it is a static snapshot of PyPI on August 14 2013), but [this will change soon](https://github.com/theupdateframework/pypi.updateframework.com/issues/9). Thanks for your patience!
 
 ## Set up virtualenv
