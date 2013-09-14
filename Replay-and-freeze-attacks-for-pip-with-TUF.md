@@ -12,79 +12,69 @@ First, suppose the attackers on PyPI show you the current FooBar (0.2):
 
 ```bash
 # POINT TO CURRENT REPOSITORY STATE.
-$ curl http://trishank.poly.edu/replay/repository.current/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://trishank.poly.edu/replay/repository.current/tuf.interposition.json -o replay-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 # INSTALL LATEST FooBar (0.2).
 $ pip install FooBar
-[2013-08-20 02:09:52,178 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
+[2013-09-14 03:16:14,631 UTC] [tuf.interposition] [INFO][info:38@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
 Downloading/unpacking FooBar
-[2013-08-20 02:09:52,179 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
-[2013-08-20 02:09:52,180 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
-[2013-08-20 02:09:52,182 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/replay/repository.current//metadata/timestamp.txt
-[2013-08-20 02:09:52,219 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/replay/repository.current//metadata/release.txt
-[2013-08-20 02:09:52,224 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 284df265d8beb264ab362d297defec7dfe769bbf986d8e2815b5f938ef00ecf3
-[2013-08-20 02:09:52,226 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/replay/repository.current//metadata/targets.txt
-[2013-08-20 02:09:52,230 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 63cde24124e7c05ab96f5b738a29139e62874fdea035c6f5ed5f6a3cf05bb3ef
-[2013-08-20 02:09:52,239 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/replay/repository.current//targets/simple/FooBar/index.html
-[2013-08-20 02:09:52,245 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: e2ac6ad1b35cd2f37d96fb2b61eb4e78450a8819dc4b7c7c6011339859bb0d97
-[2013-08-20 02:09:52,284 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
-[2013-08-20 02:09:52,285 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/packages/source/F/FooBar/FooBar-0.2.tar.gz
-[2013-08-20 02:09:52,285 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/replay/repository.current//metadata/timestamp.txt
-[2013-08-20 02:09:52,291 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/replay/repository.current//targets/packages/source/F/FooBar/FooBar-0.2.tar.gz
-[2013-08-20 02:09:52,295 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 3ed07155405fdc13490334dc16a28817f970d44d4d8b4df49093a1642a59374c
+[2013-09-14 03:16:14,633 UTC] [tuf.interposition] [INFO][info:38@utility.py] Found updater for hostname=pypi.python.org
+[2013-09-14 03:16:14,633 UTC] [tuf.interposition] [INFO][info:38@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
+[2013-09-14 03:16:14,635 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/replay/repository.current/metadata/timestamp.txt
+[2013-09-14 03:16:14,639 UTC] [tuf.download] [WARNING][_check_content_length:589@download.py] reported_length (1198) < required_length (2048)
+[2013-09-14 03:16:14,640 UTC] [tuf.download] [WARNING][_check_downloaded_length:656@download.py] Downloaded 1198 bytes, but expected 2048 bytes. There is a difference of 850 bytes!
+[2013-09-14 03:16:14,643 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/replay/repository.current/metadata/release.txt
+[2013-09-14 03:16:14,644 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: f59e5de880130eae0e3da70b229406cb9981db5a06dfb9a4fde7ceea5409410a
+[2013-09-14 03:16:14,646 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/replay/repository.current/metadata/targets.txt
+[2013-09-14 03:16:14,647 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 4bb84b72332d2ea288703da936cf7fae5620c9c9d3b7343ef5137c98e1159f3e
+[2013-09-14 03:16:14,651 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/replay/repository.current/targets/simple/FooBar/index.html
+[2013-09-14 03:16:14,652 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: e2ac6ad1b35cd2f37d96fb2b61eb4e78450a8819dc4b7c7c6011339859bb0d97
+[2013-09-14 03:16:14,674 UTC] [tuf.interposition] [INFO][info:38@utility.py] Found updater for hostname=pypi.python.org
+[2013-09-14 03:16:14,675 UTC] [tuf.interposition] [INFO][info:38@utility.py] Interposing for https://pypi.python.org/packages/source/F/FooBar/FooBar-0.2.tar.gz
+[2013-09-14 03:16:14,675 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/replay/repository.current/metadata/timestamp.txt
+[2013-09-14 03:16:14,676 UTC] [tuf.download] [WARNING][_check_content_length:589@download.py] reported_length (1198) < required_length (2048)
+[2013-09-14 03:16:14,676 UTC] [tuf.download] [WARNING][_check_downloaded_length:656@download.py] Downloaded 1198 bytes, but expected 2048 bytes. There is a difference of 850 bytes!
+[2013-09-14 03:16:14,679 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/replay/repository.current/targets/packages/source/F/FooBar/FooBar-0.2.tar.gz
+[2013-09-14 03:16:14,680 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 3ed07155405fdc13490334dc16a28817f970d44d4d8b4df49093a1642a59374c
   Downloading FooBar-0.2.tar.gz (unknown size): 541bytes downloaded
   Running setup.py egg_info for package FooBar
-    Installing collected packages: FooBar
+    
+Installing collected packages: FooBar
   Running setup.py install for FooBar
     FooBar 0.2
-    Successfully installed FooBar
+    
+Successfully installed FooBar
+[2013-09-14 03:16:14,805 UTC] [tuf.interposition] [INFO][info:38@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 Cleaning up...
-[2013-08-20 02:09:52,561 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 ```
 
 Now, when you try to upgrade FooBar, suppose the attackers on PyPI replay previous FooBar (0.1.):
 
 ```bash
 # POINT TO PREVIOUS REPOSITORY STATE.
-$ curl http://trishank.poly.edu/replay/repository.previous/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://trishank.poly.edu/replay/repository.previous/tuf.interposition.json -o replay-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 # ATTACKER HAS DOWNGRADED FooBar (0.1) WITH PREVIOUS, VALID METADATA. PIP WITH TUF CATCHES REPLAY.
 $ pip install --upgrade FooBar
-[2013-08-20 02:10:38,641 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
-[2013-08-20 02:10:38,642 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
-[2013-08-20 02:10:38,642 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
-[2013-08-20 02:10:38,644 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/replay/repository.previous//metadata/timestamp.txt
+[2013-09-14 03:43:19,674 UTC] [tuf.interposition] [INFO][info:38@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
+[2013-09-14 03:43:19,675 UTC] [tuf.interposition] [INFO][info:38@utility.py] Found updater for hostname=pypi.python.org
+[2013-09-14 03:43:19,675 UTC] [tuf.interposition] [INFO][info:38@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
+[2013-09-14 03:43:19,677 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/replay/repository.previous/metadata/timestamp.txt
+[2013-09-14 03:43:19,681 UTC] [tuf.download] [WARNING][_check_content_length:589@download.py] reported_length (1198) < required_length (2048)
+[2013-09-14 03:43:19,682 UTC] [tuf.download] [WARNING][_check_downloaded_length:656@download.py] Downloaded 1198 bytes, but expected 2048 bytes. There is a difference of 850 bytes!
+[2013-09-14 03:43:19,682 UTC] [tuf.client.updater] [ERROR][__get_file:1024@updater.py] Download failed from http://trishank.poly.edu/replay/repository.previous/metadata/timestamp.txt.
+ReplayedMetadataError
+[2013-09-14 03:43:19,682 UTC] [tuf.client.updater] [ERROR][__get_file:1034@updater.py] Failed to download timestamp.txt: {u'http://trishank.poly.edu/replay/repository.previous/metadata/timestamp.txt': ReplayedMetadataError()}
+ReplayedMetadataError
+[2013-09-14 03:43:19,683 UTC] [tuf.interposition] [INFO][info:38@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 Cleaning up...
-[2013-08-20 02:10:38,681 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 Exception:
 Traceback (most recent call last):
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/basecommand.py", line 134, in main
+  File "/tmp/replay-with-tuf/local/lib/python2.7/site-packages/pip/basecommand.py", line 134, in main
     status = self.run(options, args)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 245, in run
-    requirement_set.prepare_files(finder, force_root_egg_info=self.bundle, bundle=self.bundle)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/req.py", line 1001, in prepare_files
-    req_to_install, self.upgrade)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 201, in find_requirement
-    page = self._get_page(main_index_url, req)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 554, in _get_page
-    return HTMLPage.get_page(link, req, cache=self.cache)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 671, in get_page
-    resp = urlopen(url)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/__init__.py", line 332, in wrapper
-    return updater.open(url, data=data)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 133, in open
-    filename, headers = self.retrieve(url, data=data)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 168, in retrieve
-    temporary_directory, temporary_filename = self.download_target(target_filepath)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 71, in download_target
-    self.updater.refresh()  # update TUF client repository metadata
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 573, in refresh
-    self._update_metadata('timestamp')
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 729, in _update_metadata
-    raise tuf.RepositoryError(message)
-RepositoryError: u'http://trishank.poly.edu/replay/repository.previous//metadata/timestamp.txt' is older than the version currently installed.
-Downloaded version: 1
-Current version: 2
+  File "/tmp/replay-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 272, in run
+    sys.exit('TUF stopped the update due to an error: '+str(error))
+SystemExit: TUF stopped the update due to an error: {u'http://trishank.poly.edu/replay/repository.previous/metadata/timestamp.txt': ReplayedMetadataError()}
 
 Storing complete log in /home/trishank/.pip/pip.log
 ```
@@ -93,45 +83,27 @@ Finally, when you try to upgrade FooBar, suppose the attackers on PyPI froze the
 
 ```bash
 # POINT TO CURRENT REPOSITORY STATE.
-$ curl http://trishank.poly.edu/replay/repository.current/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://trishank.poly.edu/replay/repository.current/tuf.interposition.json -o replay-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 # Fast-forward system clock to the future.
-$ sudo date --set="Jan 1 00:00:01 UTC 2014"
+$ sudo date --set="Sep 1 01:54:38 UTC 2014"
 
 $ pip install --upgrade FooBar
-[2014-01-01 00:00:06,632 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
-[2014-01-01 00:00:06,633 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
-[2014-01-01 00:00:06,633 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
-[2014-01-01 00:00:06,635 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/replay/repository.current/metadata/timestamp.txt
+[2014-09-01 01:54:56,330 UTC] [tuf.interposition] [INFO][info:38@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
+[2014-09-01 01:54:56,330 UTC] [tuf.interposition] [INFO][info:38@utility.py] Found updater for hostname=pypi.python.org
+[2014-09-01 01:54:56,331 UTC] [tuf.interposition] [INFO][info:38@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
+[2014-09-01 01:54:56,333 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/replay/repository.current/metadata/timestamp.txt
+[2014-09-01 01:54:56,337 UTC] [tuf.download] [WARNING][_check_content_length:589@download.py] reported_length (1198) < required_length (2048)
+[2014-09-01 01:54:56,337 UTC] [tuf.download] [WARNING][_check_downloaded_length:656@download.py] Downloaded 1198 bytes, but expected 2048 bytes. There is a difference of 850 bytes!
+[2014-09-01 01:54:56,342 UTC] [tuf.interposition] [INFO][info:38@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 Cleaning up...
-[2014-01-01 00:00:06,677 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 Exception:
 Traceback (most recent call last):
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/basecommand.py", line 134, in main
+  File "/tmp/replay-with-tuf/local/lib/python2.7/site-packages/pip/basecommand.py", line 134, in main
     status = self.run(options, args)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 245, in run
-    requirement_set.prepare_files(finder, force_root_egg_info=self.bundle, bundle=self.bundle)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/req.py", line 1001, in prepare_files
-    req_to_install, self.upgrade)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 201, in find_requirement
-    page = self._get_page(main_index_url, req)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 554, in _get_page
-    return HTMLPage.get_page(link, req, cache=self.cache)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/index.py", line 671, in get_page
-    resp = urlopen(url)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/__init__.py", line 332, in wrapper
-    return updater.open(url, data=data)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 133, in open
-    filename, headers = self.retrieve(url, data=data)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 168, in retrieve
-    temporary_directory, temporary_filename = self.download_target(target_filepath)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/interposition/updater.py", line 71, in download_target
-    self.updater.refresh()  # update TUF client repository metadata
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 585, in refresh
-    self._ensure_not_expired(metadata_role)
-  File "/tmp/pip-with-tuf/local/lib/python2.7/site-packages/tuf/client/updater.py", line 1330, in _ensure_not_expired
-    raise tuf.ExpiredMetadataError(message)
-ExpiredMetadataError: Metadata u'/tmp/pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf-metadata/metadata/current/timestamp.txt' expired on u'2013-12-31 23:59:59 UTC'.
+  File "/tmp/replay-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 272, in run
+    sys.exit('TUF stopped the update due to an error: '+str(error))
+SystemExit: TUF stopped the update due to an error: Metadata u'/tmp/replay-with-tuf/local/lib/python2.7/site-packages/pip/tuf-metadata/metadata/current/timestamp.txt' expired on u'2014-09-01 01:54:37 UTC'.
 
 Storing complete log in /home/trishank/.pip/pip.log
 
