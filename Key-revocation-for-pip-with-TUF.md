@@ -10,7 +10,7 @@ $ pip install --upgrade https://github.com/theupdateframework/tuf/archive/demo2.
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
 ```
 
-First, let us download the current FooBar package from a delegated role:
+First, let us download the current FooBar package. Assume that the FooBar package developer has not been compromised:
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
@@ -51,7 +51,7 @@ Successfully installed FooBar
 Cleaning up...
 ```
 
-Now, we revoke the previous key for FooBar, and delegate all FooBar targets to a new key instead. The FooBar metadata is signed by only the new key, and not the revoked key. (It would not be a problem for the revoked key to sign FooBar metadata; TUF would only try to look for signatures by the correct keys.) Then, we try upgrading FooBar:
+Now, suppose that the FooBar package developer has been compromised, but that he does not know it. He does not release any new FooBar package, but he practices the good security principle of replacing his old FooBar-package-signing key with a new one. This is what the user who previous installed the FooBar package would see:
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
@@ -77,9 +77,7 @@ Requirement already up-to-date: FooBar in ./key-revocation-with-tuf/lib/python2.
 Cleaning up...
 ```
 
-The FooBar simple index and packages have not changed, so the package is not updated, but the new FooBar metadata is accepted with the new key.
-
-Finally, suppose that only the revoked key tries to sign for FooBar. We then try upgrading FooBar:
+Sure enough, there is no new (benign) package, but we make note of the new key. Now, suppose that the hacker who has compromised the FooBar package developer tries to release a malicious FooBar package in his place:
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
@@ -114,4 +112,4 @@ SystemExit: TUF stopped the update due to an error: {u'http://trishank.poly.edu/
 Storing complete log in /home/trishank/.pip/pip.log
 ```
 
-This FooBar metadata, which has only been signed by the revoked key and not the new key, is correctly rejected; therefore, no attempt is made to upgrade the FooBar package.
+This FooBar metadata, which signs for malicious FooBar packages, has been signed for only by the revoked key stolen by the hacker. However, (assuming the good security practice of keeping the targets role key offline), the FooBar package metadata is now trusted to be signed for by a new key belonging to the actual FooBar package developer. Therefore, any attempt to sign for metadata with an inappropriate key will be noticed and no attempt is made to upgrade to malicious FooBar packages not signed for by the actual FooBar package developer.
