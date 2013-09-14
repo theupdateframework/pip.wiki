@@ -26,7 +26,7 @@ Now, when you try to upgrade FooBar, suppose the attackers on PyPI replay previo
 
 ```bash
 $ pip install FooBar --upgrade --index-url http://trishank.poly.edu/replay/repository.previous/targets/simple/
-Requirement already up-to-date: FooBar in ./pipwithouttuf/lib/python2.7/site-packages
+Requirement already up-to-date: FooBar in ./replay-without-tuf/lib/python2.7/site-packages
 Cleaning up...
 ```
 
