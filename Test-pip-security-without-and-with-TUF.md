@@ -1,13 +1,13 @@
-1. [Replay and freeze attacks](Replay-and-freeze-attacks)
+1. Replay and freeze attacks
   1. [pip without TUF](Replay-and-freeze-attacks-for-pip-without-TUF)
   2. [pip with TUF](Replay-and-freeze-attacks-for-pip-with-TUF)
-2. [Arbitrary package attacks](Arbitrary-package-attacks)
+2. Arbitrary package attacks
   1. [pip without TUF](Arbitrary-package-attacks-for-pip-without-TUF)
   2. [pip with TUF](Arbitrary-package-attacks-for-pip-with-TUF)
-3. [Key revocation](Key-revocation)
+3. Key revocation
   1. [pip without TUF](Key-revocation-for-pip-without-TUF)
   2. [pip with TUF](Key-revocation-for-pip-with-TUF)
-4. [Key management](Key-management)
+4. Key management
   1. [pip without TUF](Key-management-for-pip-without-TUF)
   2. [pip with TUF](Key-management-for-pip-with-TUF)
 
