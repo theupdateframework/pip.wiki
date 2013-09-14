@@ -11,4 +11,4 @@
   1. [pip without TUF](Key-management-for-pip-without-TUF)
   2. [pip with TUF](Key-management-for-pip-with-TUF)
 
-(Most of these tests should be valid until [Sep 1 2014 01:54:37 UTC](http://www.wolframalpha.com/input/?i=Sep+1+2014+01%3A54%3A37+UTC), at which point much of the TUF metadata will expire.)
+(All of these tests will be valid until [Sep 1 2014 01:54:37 UTC](http://www.wolframalpha.com/input/?i=Sep+1+2014+01%3A54%3A37+UTC), at which point all of the TUF metadata will expire.)
