@@ -51,7 +51,7 @@ Successfully installed FooBar
 Cleaning up...
 ```
 
-Now, suppose that the FooBar package developer has been compromised, but that he does not know it. He does not release any new FooBar package, but he practices the good security principle of replacing his old FooBar-package-signing key with a new one. This is what the user who previous installed the FooBar package would see:
+Now, suppose that the FooBar package developer has been compromised, but that he does not know it. He does not release any new FooBar package, but he practices the good security principle of replacing his old FooBar-package-signing key with a new one. This is what the user who previously installed the FooBar package would see:
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
@@ -77,7 +77,7 @@ Requirement already up-to-date: FooBar in ./key-revocation-with-tuf/lib/python2.
 Cleaning up...
 ```
 
-Sure enough, there is no new (benign) package, but we make note of the new key. Now, suppose that the hacker who has compromised the FooBar package developer tries to release a malicious FooBar package in his place:
+Sure enough, there is no new (benign) package, but we make note of the new key. Now, suppose that the hacker who had compromised the FooBar package developer and has the revoked key tries to release a malicious FooBar package in his place:
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
@@ -112,4 +112,4 @@ SystemExit: TUF stopped the update due to an error: {u'http://trishank.poly.edu/
 Storing complete log in /home/trishank/.pip/pip.log
 ```
 
-This FooBar metadata, which signs for malicious FooBar packages, has been signed for only by the revoked key stolen by the hacker. However, (assuming the good security practice of keeping the targets role key offline), the FooBar package metadata is now trusted to be signed for by a new key belonging to the actual FooBar package developer. Therefore, any attempt to sign for metadata with an inappropriate key will be noticed and no attempt is made to upgrade to malicious FooBar packages not signed for by the actual FooBar package developer.
+This FooBar metadata, which signs for malicious FooBar packages, has been signed for only by the revoked key stolen by the hacker. However, (assuming the good security practice of keeping the targets role key offline), the FooBar package metadata is now trusted to be signed for by a new key (unbeknownst to the hacker who is now no longer privy to the secrets of the FooBar package developer) belonging to the actual FooBar package developer. Therefore, any attempt to sign for metadata with an inappropriate key will be noticed and no attempt is made to upgrade to malicious FooBar packages not signed for by the actual FooBar package developer.
