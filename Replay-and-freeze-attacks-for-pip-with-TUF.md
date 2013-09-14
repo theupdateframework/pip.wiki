@@ -2,9 +2,9 @@ Set up the virtual environment:
 
 ```bash
 $ cd /tmp
-$ python virtualenv-1.10.1/virtualenv.py --no-site-packages pip-with-tuf
-$ source pip-with-tuf/bin/activate
-$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/path_hash_prefix.zip
+$ python virtualenv-1.10.1/virtualenv.py --no-site-packages replay
+$ source replay/bin/activate
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/demo2.zip
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
 ```
 
