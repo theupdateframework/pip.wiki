@@ -34,7 +34,7 @@ Finally, when you try to upgrade FooBar, suppose the attackers on PyPI froze the
 
 ```bash
 # Fast-forward system clock to the future.
-$ sudo date --set="Jan 1 00:00:01 UTC 2014"
+$ sudo date --set="Sep 1 01:54:38 UTC 2014"
 
 $ pip install FooBar --upgrade --index-url http://trishank.poly.edu/replay/repository.current/targets/simple/
 Requirement already up-to-date: FooBar in ./replay-without-tuf/lib/python2.7/site-packages
