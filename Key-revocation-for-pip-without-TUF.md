@@ -24,7 +24,7 @@ Successfully installed FooBar
 Cleaning up...
 ```
 
-Now, suppose that the FooBar package developer has been compromised, but that he does not know it. He does not release any new FooBar package, and this is what the user who previous installed the FooBar package would see:
+Now, suppose that the FooBar package developer has been compromised, but that he does not know it. He does not release any new FooBar package, and this is what the user who previously installed the FooBar package would see:
 
 ```bash
 $ pip install --upgrade FooBar --index-url http://trishank.poly.edu/key-revocation/repository.current/targets/simple/
