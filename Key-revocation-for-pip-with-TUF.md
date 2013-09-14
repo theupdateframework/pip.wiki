@@ -86,22 +86,22 @@ Finally, suppose that only the revoked key tries to sign for FooBar. We then try
 $ curl http://trishank.poly.edu/key-revocation/repository.next/tuf.interposition.json -o key-revocation-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install --upgrade FooBar
-[2013-09-14 06:13:04,133 UTC] [tuf.interposition] [INFO][info:38@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
-[2013-09-14 06:13:04,133 UTC] [tuf.interposition] [INFO][info:38@utility.py] Found updater for hostname=pypi.python.org
-[2013-09-14 06:13:04,133 UTC] [tuf.interposition] [INFO][info:38@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
-[2013-09-14 06:13:04,135 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/key-revocation/repository.next/metadata/timestamp.txt
-[2013-09-14 06:13:04,139 UTC] [tuf.download] [WARNING][_check_content_length:589@download.py] reported_length (1198) < required_length (2048)
-[2013-09-14 06:13:04,140 UTC] [tuf.download] [WARNING][_check_downloaded_length:656@download.py] Downloaded 1198 bytes, but expected 2048 bytes. There is a difference of 850 bytes!
-[2013-09-14 06:13:04,142 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/key-revocation/repository.next/metadata/release.txt
-[2013-09-14 06:13:04,143 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 078db84d06d4ed0e3e94c039bf79200fb88fb22bed7579773eb01cc4a82d20ff
-[2013-09-14 06:13:04,148 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/key-revocation/repository.next/metadata/targets/FooBar.txt
-[2013-09-14 06:13:04,149 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 9a61bca8fb701675a8bb661dfe90e877099dc80e653247cdc5909463d1144421
-[2013-09-14 06:13:04,150 UTC] [tuf.client.updater] [ERROR][__get_file:1024@updater.py] Update failed from http://trishank.poly.edu/key-revocation/repository.next/metadata/targets/FooBar.txt.
+[2013-09-14 06:23:44,297 UTC] [tuf.interposition] [INFO][info:38@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
+[2013-09-14 06:23:44,298 UTC] [tuf.interposition] [INFO][info:38@utility.py] Found updater for hostname=pypi.python.org
+[2013-09-14 06:23:44,298 UTC] [tuf.interposition] [INFO][info:38@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
+[2013-09-14 06:23:44,300 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/key-revocation/repository.next/metadata/timestamp.txt
+[2013-09-14 06:23:44,304 UTC] [tuf.download] [WARNING][_check_content_length:589@download.py] reported_length (1198) < required_length (2048)
+[2013-09-14 06:23:44,304 UTC] [tuf.download] [WARNING][_check_downloaded_length:656@download.py] Downloaded 1198 bytes, but expected 2048 bytes. There is a difference of 850 bytes!
+[2013-09-14 06:23:44,307 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/key-revocation/repository.next/metadata/release.txt
+[2013-09-14 06:23:44,309 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: 2612f225eb30be640764debd9f998d989426c44ddb666b19d1b1a5ad905ea80f
+[2013-09-14 06:23:44,313 UTC] [tuf.download] [INFO][_download_file:726@download.py] Downloading: http://trishank.poly.edu/key-revocation/repository.next/metadata/targets/FooBar.txt
+[2013-09-14 06:23:44,314 UTC] [tuf.client.updater] [INFO][__check_hashes:633@updater.py] The file's sha256 hash is correct: e0aaffcbd06c499fef8615e2fe07c0f2170a43a4fb97a83910e720034160a00d
+[2013-09-14 06:23:44,317 UTC] [tuf.client.updater] [ERROR][__get_file:1024@updater.py] Update failed from http://trishank.poly.edu/key-revocation/repository.next/metadata/targets/FooBar.txt.
 BadSignatureError
-[2013-09-14 06:13:04,151 UTC] [tuf.client.updater] [ERROR][__get_file:1034@updater.py] Failed to update targets/FooBar.txt from all mirrors: {u'http://trishank.poly.edu/key-revocation/repository.next/metadata/targets/FooBar.txt': BadSignatureError()}
+[2013-09-14 06:23:44,317 UTC] [tuf.client.updater] [ERROR][__get_file:1034@updater.py] Failed to update targets/FooBar.txt from all mirrors: {u'http://trishank.poly.edu/key-revocation/repository.next/metadata/targets/FooBar.txt': BadSignatureError()}
 BadSignatureError
-[2013-09-14 06:13:04,151 UTC] [tuf.client.updater] [ERROR][_update_metadata_if_changed:1319@updater.py] Metadata for targets/FooBar could not be updated
-[2013-09-14 06:13:04,151 UTC] [tuf.interposition] [INFO][info:38@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
+[2013-09-14 06:23:44,317 UTC] [tuf.client.updater] [ERROR][_update_metadata_if_changed:1319@updater.py] Metadata for targets/FooBar could not be updated
+[2013-09-14 06:23:44,317 UTC] [tuf.interposition] [INFO][info:38@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 Cleaning up...
 Exception:
 Traceback (most recent call last):
