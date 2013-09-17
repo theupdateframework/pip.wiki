@@ -1,0 +1,35 @@
+Set up the virtual environment:
+
+```bash
+$ cd /tmp
+$ python virtualenv-1.10.1/virtualenv.py --no-site-packages slow-retrieval-with-tuf
+$ source slow-retrieval-with-tuf/bin/activate
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/demo2.zip
+$ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
+```
+
+Suppose that FooBar 0.1 is ~8MB and the web server responds at about 4KB/s (after the first few hundred bytes):
+
+```bash
+# POINT TO REPOSITORY WITH INTACT TUF METADATA.
+$ curl http://trishank.poly.edu/slow-retrieval/tuf.interposition.json -o slow-retrieval-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+
+$ time pip install FooBar
+Downloading/unpacking FooBar
+Cleaning up...
+Exception:
+Traceback (most recent call last):
+  File "/tmp/with-tuf/local/lib/python2.7/site-packages/pip/basecommand.py", line 134, in main
+    status = self.run(options, args)
+  File "/tmp/with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 270, in run
+    sys.exit('TUF stopped the update due to an error: '+str(error))
+SystemExit: TUF stopped the update due to an error: {u'http://trishank.poly.edu/slow-retrieval/targets/packages/source/F/FooBar/FooBar-0.1.tar.gz': SlowRetrievalError()}
+
+Storing complete log in /home/trishank/.pip/pip.log
+
+real    1m1.332s
+user    0m0.144s
+sys     0m0.020s
+```
+
+We detect the slow retrieval soon enough. In this case, we had only one mirror and so were forced to terminate the entire update. However, in the general case where there are more fast mirrors than slow ones, then pip-with-TUF will stop downloading from the slow ones and switch to the fast ones instead.
