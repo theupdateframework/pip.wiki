@@ -32,4 +32,4 @@ user    0m0.144s
 sys     0m0.020s
 ```
 
-We detect the slow retrieval soon enough. In this case, we had only one mirror and so were forced to terminate the entire update. However, in the general case where there are more fast mirrors than slow ones, then pip-with-TUF will stop downloading from the slow ones and switch to the fast ones instead.
+We detect the slow retrieval soon enough. In this case, we had only one mirror and so were forced to terminate the entire update. However, in the general case where there are more fast mirrors than slow ones, then pip-with-TUF will stop downloading from the slow ones and switch to the fast ones instead. Compare this with the situation where [pip works without TUF](Slow-retrieval-attacks-for-pip-without-TUF).
