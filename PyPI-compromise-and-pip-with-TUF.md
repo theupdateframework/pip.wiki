@@ -57,29 +57,10 @@ Now, suppose that developers of the FooBar package register their signing keys (
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
-$ curl http://trishank.poly.edu/key-management/repository.recently-claimed.good/tuf.interposition.json -o pip-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://trishank.poly.edu/pypi-compromise/repository.recently-claimed.good/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install --upgrade FooBar
-[2013-09-04 18:40:56,839 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater added for Configuration(netloc=pypi.python.org:80).
-[2013-09-04 18:40:56,842 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
-[2013-09-04 18:40:56,844 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/simple/FooBar/
-[2013-09-04 18:40:56,850 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.good/metadata/timestamp.txt
-[2013-09-04 18:40:56,871 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.good/metadata/release.txt
-[2013-09-04 18:40:56,879 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 8c5d7651c1da355f2586ac9278374bd6313c356c3fa36d92639e370e987c4c6d
-[2013-09-04 18:40:56,887 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.good/metadata/targets.txt
-[2013-09-04 18:40:56,895 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 389f0d7308cbffb53e64662600fffcb49c67e6a56aa49d83ebc1b532d7bb1352
-[2013-09-04 18:40:56,912 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.good/metadata/targets/recently-claimed.txt
-[2013-09-04 18:40:56,916 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 24c0b132af3ba170bca9326c0c6d6a4c735c959dba3c12e93c78d703a72142a3
-[2013-09-04 18:40:56,929 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.good/metadata/targets/recently-claimed/FooBar.txt
-[2013-09-04 18:40:56,938 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: dc2311cf978804b262b2a8f68e257de1e7af888468a09c7e2bb37d3bc1886389
-[2013-09-04 18:40:56,942 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.good/targets/simple/FooBar/index.html
-[2013-09-04 18:40:56,950 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 963559934fd09b6448601718a83555a2619bc2102eed819f2ffa8b15582282c0
 Downloading/unpacking FooBar from https://pypi.python.org/packages/source/F/FooBar/FooBar-0.3.tar.gz#md5=eb534887d5d531c594715bd929c6c789
-[2013-09-04 18:40:57,011 UTC] [tuf.interposition] [INFO][info:39@utility.py] Found updater for hostname=pypi.python.org
-[2013-09-04 18:40:57,011 UTC] [tuf.interposition] [INFO][info:39@utility.py] Interposing for https://pypi.python.org/packages/source/F/FooBar/FooBar-0.3.tar.gz
-[2013-09-04 18:40:57,012 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.good/metadata/timestamp.txt
-[2013-09-04 18:40:57,035 UTC] [tuf.download] [INFO][download_url_to_tempfileobj:362@download.py] Downloading: http://trishank.poly.edu/key-management/repository.recently-claimed.good/targets/packages/source/F/FooBar/FooBar-0.3.tar.gz
-[2013-09-04 18:40:57,042 UTC] [tuf.download] [INFO][_check_hashes:221@download.py] The file's sha256 hash is correct: 44d12bb3a3f555d23aff2c3eca2f33618364b4aa566473029661e32c86eb2ca2
   Downloading FooBar-0.3.tar.gz (unknown size): 537bytes downloaded
   Running setup.py egg_info for package FooBar
     
@@ -92,7 +73,6 @@ Installing collected packages: FooBar
     
 Successfully installed FooBar
 Cleaning up...
-[2013-09-04 18:40:57,520 UTC] [tuf.interposition] [INFO][info:39@utility.py] Updater removed for Configuration(netloc=pypi.python.org:80).
 ```
 
 However, it is important to note that "recently-claimed" does not offer less or more security than "unclaimed". "recently-claimed" allows for the continuous release of PyPI packages for which their respective developers have registered their own package-signing keys; therefore, the signing key for "recently-claimed", too, must remain online. Here is an example of an attacker who has compromised PyPI and modifies the delegation of the FooBar package in "recently-claimed":
