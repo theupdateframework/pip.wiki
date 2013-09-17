@@ -1,1 +1,0 @@
-At the time of writing, there is no known key management for pip without TUF.
