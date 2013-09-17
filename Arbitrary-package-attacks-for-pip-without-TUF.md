@@ -23,3 +23,5 @@ Installing collected packages: FooBar
 Successfully installed FooBar
 Cleaning up...
 ```
+
+Unfortunately, this user has now been compromised with a malicious FooBar package. This situation could have been avoided with the [arbitrary package attack protection offered by PyPI-with-TUF](Arbitrary-package-attacks-for-pip-with-TUF).
