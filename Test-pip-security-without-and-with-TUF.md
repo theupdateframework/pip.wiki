@@ -1,13 +1,16 @@
-1. **Replay and freeze attacks**: we prevent pip from seeing updates.
+1. **Slow retrieval attack**: we trickle updates to pip. (This might allow an attacker to remotely exploit a vulnerability before an update is downloaded to completion.)
+  1. pip without TUF
+  2. pip with TUF
+2. **Replay and freeze attacks**: we prevent pip from seeing updates.
   1. [pip without TUF](Replay-and-freeze-attacks-for-pip-without-TUF)
   2. [pip with TUF](Replay-and-freeze-attacks-for-pip-with-TUF)
-2. **Arbitrary package attacks**: we show pip packages with dubious origins.
+3. **Arbitrary package attacks**: we show pip packages with dubious origins.
   1. [pip without TUF](Arbitrary-package-attacks-for-pip-without-TUF)
   2. [pip with TUF](Arbitrary-package-attacks-for-pip-with-TUF)
-3. **Key revocation**: we show how easy it is to revoke compromised keys with TUF. (You may manually sign packages with PGP, but how would you explicitly revoke compromised keys?)
+4. **Key revocation**: we show how easy it is to revoke compromised keys with TUF. (You may manually sign packages with PGP, but how would you explicitly revoke compromised keys?)
   1. [pip without TUF](Key-revocation-for-pip-without-TUF)
   2. [pip with TUF](Key-revocation-for-pip-with-TUF)
-4. **PyPI compromise**: how is pip affected when PyPI is compromised?
+5. **PyPI compromise**: how is pip affected when PyPI is compromised?
   1. [pip without TUF](PyPI-compromise-and-pip-without-TUF)
   2. [pip with TUF](PyPI-compromise-and-pip-with-TUF)
 
