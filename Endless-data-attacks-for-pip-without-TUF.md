@@ -20,4 +20,4 @@ Bad md5 hash for package http://trishank.poly.edu/endless-data/targets/packages/
 Storing complete log in /home/trishank/.pip/pip.log
 ```
 
-In this small-scale test, pip-without-TUF caught the endless data attack in the form of a bad hash (because the original hash is meant for the 8MB file). However, a true endless data attack would have filled up the victim's hard drive and prevented pip-without-TUF from checking for a bad hash. This situation could have been avoided with the endless data attack protection offered by PyPI-with-TUF.
+In this small-scale test, pip-without-TUF caught the endless data attack in the form of a bad hash (because the original hash is meant for the 8MB file). However, a true endless data attack would have filled up the victim's hard drive and prevented pip-without-TUF from checking for a bad hash. This situation could have been avoided with the [endless data attack protection offered by PyPI-with-TUF](Endless-data-attacks-for-pip-with-TUF).
