@@ -43,3 +43,5 @@ Cleaning up...
 # Return system clock to a current time.
 $ sudo ntpdate-debian
 ```
+
+These unfortunate situatiosn could have been avoided with the [replay and freeze attack protection offered by PyPI-with-TUF](Replay-and-freeze-attacks-for-pip-with-TUF).
