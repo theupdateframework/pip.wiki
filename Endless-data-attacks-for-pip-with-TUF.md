@@ -6,6 +6,8 @@ $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1
 $ tar xvfz virtualenv-1.10.1.tar.gz
 $ python virtualenv-1.10.1/virtualenv.py --no-site-packages endless-data-with-tuf
 $ source endless-data-with-tuf/bin/activate
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/demo2.zip
+$ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
 ```
 
 Suppose that FooBar 0.1 is actually ~8MB and the web server sends instead FooBar-0.1 twice in a row:
