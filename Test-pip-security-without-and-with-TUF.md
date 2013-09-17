@@ -7,8 +7,8 @@
 3. Key revocation
   1. [pip without TUF](Key-revocation-for-pip-without-TUF)
   2. [pip with TUF](Key-revocation-for-pip-with-TUF)
-4. Key management
-  1. [pip without TUF](Key-management-for-pip-without-TUF)
-  2. [pip with TUF](Key-management-for-pip-with-TUF)
+4. PyPI compromise
+  1. [pip without TUF](PyPI-compromise-and-pip-without-TUF)
+  2. [pip with TUF](PyPI-compromise-and-pip-with-TUF)
 
 (All of these tests will be valid until [Sep 1 2014 01:54:37 UTC](http://www.wolframalpha.com/input/?i=Sep+1+2014+01%3A54%3A37+UTC), at which point all of the TUF metadata will expire.)
