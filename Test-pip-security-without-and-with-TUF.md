@@ -1,5 +1,5 @@
 1. **Slow retrieval attack**: we trickle updates to pip. (This might allow an attacker to remotely exploit a vulnerability before an update is downloaded to completion.)
-  1. pip without TUF
+  1. [pip without TUF](Slow-retrieval-attacks-for-pip-without-TUF)
   2. [pip with TUF](Slow-retrieval-attacks-for-pip-with-TUF)
 2. **Replay and freeze attacks**: we prevent pip from seeing updates.
   1. [pip without TUF](Replay-and-freeze-attacks-for-pip-without-TUF)
