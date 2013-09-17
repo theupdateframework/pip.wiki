@@ -50,4 +50,4 @@ Successfully installed FooBar
 Cleaning up...
 ```
 
-Unfortunately, this user has now been compromised with a malicious FooBar package. This situation could have been avoided with the [explicit key revocation offered by pip-with-TUF](wiki/Key-revocation-for-pip-with-TUF).
+Unfortunately, this user has now been compromised with a malicious FooBar package. This situation could have been avoided with the [explicit key revocation offered by PyPI-with-TUF](wiki/Key-revocation-for-pip-with-TUF).
