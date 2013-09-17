@@ -142,4 +142,4 @@ SystemExit: TUF stopped the update due to an error: {u'http://trishank.poly.edu/
 Storing complete log in /home/trishank/.pip/pip.log
 ```
 
-Finally, we see that the FooBar package is secure from attacks on the PyPI-with-TUF infrastructure because the "root", "targets", "targets/claimed", "targets/claimed/FooBar" keys are all offline.
+Finally, we see that the FooBar package is secure from attacks on the PyPI-with-TUF infrastructure because the "root", "targets", "targets/claimed", "targets/claimed/FooBar" keys are all offline. Compare this with the situation where [pip or PyPI works without TUF](PyPI-compromise-and-pip-without-TUF).
