@@ -1,6 +1,6 @@
 In a slow retrieval attack, we trickle updates to pip. This might allow an attacker to remotely exploit a vulnerability before an update is downloaded to completion.
 
-First, we set up the virtual environment (for cleanroom testing of pip-without-TUF) and install pip-without-TUF:
+First, we set up the virtual environment (for cleanroom testing) and install pip-without-TUF:
 
 ```bash
 $ cd /tmp
