@@ -1,4 +1,6 @@
-Set up the virtual environment:
+In an endless data attack, we serve endless data to pip. This will allow an attacker to fill up the victim's hard drive.
+
+First, we set up the virtual environment (for cleanroom testing) and install pip-with-TUF:
 
 ```bash
 $ cd /tmp
@@ -6,7 +8,7 @@ $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1
 $ tar xvfz virtualenv-1.10.1.tar.gz
 $ python virtualenv-1.10.1/virtualenv.py --no-site-packages endless-data-with-tuf
 $ source endless-data-with-tuf/bin/activate
-$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/demo2.zip
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/develop.zip
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
 ```
 
