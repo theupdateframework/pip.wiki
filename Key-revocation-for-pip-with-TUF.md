@@ -1,4 +1,6 @@
-Set up the virtual environment:
+We show how easy it is to revoke compromised keys with TUF. You may manually sign packages with PGP, and keys could implicitly expire with time, but how would you explicitly and immediately revoke compromised keys?
+
+First, we set up the virtual environment (for cleanroom testing) and install pip-with-TUF:
 
 ```bash
 $ cd  /tmp
@@ -6,7 +8,7 @@ $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1
 $ tar xvfz virtualenv-1.10.1.tar.gz
 $ python virtualenv-1.10.1/virtualenv.py --no-site-packages key-revocation-with-tuf
 $ source key-revocation-with-tuf/bin/activate
-$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/demo2.zip
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/develop.zip
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
 ```
 
@@ -52,9 +54,11 @@ Exception:
 Traceback (most recent call last):
   File "/tmp/key-revocation-with-tuf/local/lib/python2.7/site-packages/pip/basecommand.py", line 134, in main
     status = self.run(options, args)
-  File "/tmp/key-revocation-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 272, in run
-    sys.exit('TUF stopped the update due to an error: '+str(error))
-SystemExit: TUF stopped the update due to an error: {u'http://trishank.poly.edu/key-revocation/repository.next/metadata/targets/FooBar.txt': BadSignatureError()}
+  File "/tmp/key-revocation-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 270, in run
+    sys.exit('TUF stopped the update due to an error:\n'+str(error))
+SystemExit: TUF stopped the update due to an error:
+No working mirror was found:
+  trishank.poly.edu: targets/FooBar metadata has bad signature!
 
 Storing complete log in /home/trishank/.pip/pip.log
 ```
