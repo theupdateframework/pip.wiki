@@ -1,10 +1,14 @@
-Set up the virtual environment:
+In an arbitrary package attack, we show pip packages with dubious origins. These are malicious packages which an attacker has overwritten over benign packages in order to deceive users into installing them.
+
+First, we set up the virtual environment (for cleanroom testing) and install pip-with-TUF:
 
 ```bash
 $ cd /tmp
+$ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1.tar.gz
+$ tar xvfz virtualenv-1.10.1.tar.gz
 $ python virtualenv-1.10.1/virtualenv.py --no-site-packages arbitrary-package-with-tuf
 $ source arbitrary-package-with-tuf/bin/activate
-$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/demo2.zip
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/develop.zip
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
 ```
 
@@ -21,9 +25,11 @@ Exception:
 Traceback (most recent call last):
   File "/tmp/arbitrary-package-with-tuf/local/lib/python2.7/site-packages/pip/basecommand.py", line 134, in main
     status = self.run(options, args)
-  File "/tmp/arbitrary-package-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 272, in run
-    sys.exit('TUF stopped the update due to an error: '+str(error))
-SystemExit: TUF stopped the update due to an error: {u'http://trishank.poly.edu/arbitrary-package/repository.current/targets/simple/FooBar/index.html': BadHashError(u'Hashes do not match! Expected 35b9732ec8c575104e5b9d34bf59323707addc2d25322220e0a9ae8bba5f054c got 8f387cb0c77f560bfe140ed10edd989b93eededdafb4dec90bd2ce92e9f3587d',)}
+  File "/tmp/arbitrary-package-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 270, in run
+    sys.exit('TUF stopped the update due to an error:\n'+str(error))
+SystemExit: TUF stopped the update due to an error:
+No working mirror was found:
+  trishank.poly.edu: Hashes do not match! Expected 35b9732ec8c575104e5b9d34bf59323707addc2d25322220e0a9ae8bba5f054c got 8f387cb0c77f560bfe140ed10edd989b93eededdafb4dec90bd2ce92e9f3587d
 
 Storing complete log in /home/trishank/.pip/pip.log
 ```
