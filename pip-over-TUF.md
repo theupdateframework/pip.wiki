@@ -15,7 +15,7 @@ $ source pipovertuf/bin/activate
 ```bash
 # This is for PyCrypto, which is now a dependency of TUF for portable cryptography.
 $ sudo apt-get install libgmp-dev python-dev
-$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/demo2.zip
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/develop.zip
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/tuf-master.zip
 ```
 
