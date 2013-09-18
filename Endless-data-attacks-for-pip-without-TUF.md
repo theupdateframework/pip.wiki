@@ -1,4 +1,6 @@
-Set up the virtual environment:
+In an endless data attack, we serve endless data to pip. This will allow an attacker to fill up the victim's hard drive.
+
+First, we set up the virtual environment (for cleanroom testing) and install pip-without-TUF:
 
 ```bash
 $ cd /tmp
