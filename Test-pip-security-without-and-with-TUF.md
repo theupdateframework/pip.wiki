@@ -1,4 +1,4 @@
-1. **Key revocation**: we show how easy it is to revoke compromised keys with TUF. (You may manually sign packages with PGP, but how would you explicitly revoke compromised keys?)
+1. **Key revocation**: we show how easy it is to revoke compromised keys with TUF. (You may manually sign packages with PGP, and keys could implicitly expire with time, but how would you explicitly and immediately revoke compromised keys?)
   1. [pip without TUF](Key-revocation-for-pip-without-TUF)
   2. [pip with TUF](Key-revocation-for-pip-with-TUF)
 2. **PyPI compromise**: how is pip affected when PyPI is compromised?
