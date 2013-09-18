@@ -1,4 +1,6 @@
-Set up the virtual environment:
+In an arbitrary package attack, we show pip packages with dubious origins. These are malicious packages which an attacker has overwritten over benign packages in order to deceive users into installing them.
+
+First, we set up the virtual environment (for cleanroom testing) and install pip-without-TUF:
 
 ```bash
 $ cd  /tmp
