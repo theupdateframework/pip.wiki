@@ -1,4 +1,6 @@
-Set up the virtual environment:
+In the event of a PyPI compromise, we want to see how pip is affected. When and how would an attacker be able to coax pip into install malicious packages? 
+
+First, we set up the virtual environment (for cleanroom testing) and install pip-without-TUF:
 
 ```bash
 $ cd  /tmp
@@ -6,8 +8,6 @@ $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1
 $ tar xvfz virtualenv-1.10.1.tar.gz
 $ python virtualenv-1.10.1/virtualenv.py --no-site-packages pypi-compromise-without-tuf
 $ source pypi-compromise-without-tuf/bin/activate
-$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/demo2.zip
-$ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
 ```
 
 First, suppose that we introduce the FooBar package on PyPI-with-TUF by having the "unclaimed" targets sign for it. This means that the developers of FooBar have not yet "claimed" ownership (and thus responsibility) for the package, so PyPI will use an online key to sign for all "unclaimed" targets. (This key is online to allow for continuous release of "unclaimed" PyPI targets.) This is the lowest level of security for a package on PyPI-with-TUF: we will protect the package from being tampered by a mirror or a CDN, but we cannot protect it from being tampered by an attacker who has compromised PyPI.
