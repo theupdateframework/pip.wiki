@@ -1,4 +1,6 @@
-Set up the virtual environment:
+In a replay or freeze attack, we prevent pip from seeing updates by replaying previous metadata or data. This means that users will not be able to see the latest security updates to packages.
+
+First, we set up the virtual environment (for cleanroom testing) and install pip-without-TUF:
 
 ```bash
 $ cd  /tmp
