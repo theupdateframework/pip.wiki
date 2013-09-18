@@ -1,4 +1,6 @@
-Set up the virtual environment:
+In the event of a PyPI compromise, we want to see how pip is affected. When and how would an attacker be able to coax pip into install malicious packages?
+
+First, we set up the virtual environment (for cleanroom testing) and install pip-with-TUF:
 
 ```bash
 $ cd  /tmp
@@ -6,7 +8,7 @@ $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1
 $ tar xvfz virtualenv-1.10.1.tar.gz
 $ python virtualenv-1.10.1/virtualenv.py --no-site-packages pypi-compromise-with-tuf
 $ source pypi-compromise-with-tuf/bin/activate
-$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/demo2.zip
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/develop.zip
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
 ```
 
@@ -123,21 +125,24 @@ Cleaning up...
 
 In this case, the pip-with-TUF user trusted PyPI to provide secure metadata about which package-signing keys the developers of the FooBar package intended for the package. This delegation metadata is secure because the "claimed" targets role key is *offline*.
 
-Suppose that an attacker compromised PyPI and tampered with the TUF metadata for the FooBar package:
+Up to now, the story has looked similar for the case where the [user uses pip without TUF](PyPI-compromise-and-pip-without-TUF). Suppose that an attacker compromised PyPI and tampered with the TUF metadata for the FooBar package:
 
 ```bash
 # POINT TO REPOSITORY WITH TAMPERED TARGETS AND TUF METADATA.
 $ curl http://trishank.poly.edu/pypi-compromise/repository.claimed.bad/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install --upgrade FooBar
+Downloading/unpacking FooBar
 Cleaning up...
 Exception:
 Traceback (most recent call last):
   File "/tmp/pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/basecommand.py", line 134, in main
     status = self.run(options, args)
   File "/tmp/pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 270, in run
-    sys.exit('TUF stopped the update due to an error: '+str(error))
-SystemExit: TUF stopped the update due to an error: {u'http://trishank.poly.edu/pypi-compromise/repository.claimed.bad/metadata/targets/claimed/FooBar.txt': BadSignatureError()}
+    sys.exit('TUF stopped the update due to an error:\n'+str(error))
+SystemExit: TUF stopped the update due to an error:
+No working mirror was found:
+  trishank.poly.edu: targets/claimed/FooBar metadata has bad signature!
 
 Storing complete log in /home/trishank/.pip/pip.log
 ```
