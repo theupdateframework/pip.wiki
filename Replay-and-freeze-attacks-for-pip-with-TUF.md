@@ -1,4 +1,6 @@
-Set up the virtual environment:
+In a replay or freeze attack, we prevent pip from seeing updates by replaying previous metadata or data. This means that users will not be able to see the latest security updates to packages.
+
+First, we set up the virtual environment (for cleanroom testing) and install pip-with-TUF:
 
 ```bash
 $ cd /tmp
@@ -6,7 +8,7 @@ $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1
 $ tar xvfz virtualenv-1.10.1.tar.gz
 $ python virtualenv-1.10.1/virtualenv.py --no-site-packages replay-with-tuf
 $ source replay-with-tuf/bin/activate
-$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/demo2.zip
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/develop.zip
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
 ```
 
@@ -43,9 +45,11 @@ Exception:
 Traceback (most recent call last):
   File "/tmp/replay-with-tuf/local/lib/python2.7/site-packages/pip/basecommand.py", line 134, in main
     status = self.run(options, args)
-  File "/tmp/replay-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 272, in run
-    sys.exit('TUF stopped the update due to an error: '+str(error))
-SystemExit: TUF stopped the update due to an error: {u'http://trishank.poly.edu/replay/repository.previous/metadata/timestamp.txt': ReplayedMetadataError()}
+  File "/tmp/replay-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 270, in run
+    sys.exit('TUF stopped the update due to an error:\n'+str(error))
+SystemExit: TUF stopped the update due to an error:
+No working mirror was found:
+  trishank.poly.edu: Downloaded timestamp is older (1) than the version currently installed (2).
 
 Storing complete log in /home/trishank/.pip/pip.log
 ```
@@ -65,9 +69,10 @@ Exception:
 Traceback (most recent call last):
   File "/tmp/replay-with-tuf/local/lib/python2.7/site-packages/pip/basecommand.py", line 134, in main
     status = self.run(options, args)
-  File "/tmp/replay-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 272, in run
-    sys.exit('TUF stopped the update due to an error: '+str(error))
-SystemExit: TUF stopped the update due to an error: Metadata u'/tmp/replay-with-tuf/local/lib/python2.7/site-packages/pip/tuf-metadata/metadata/current/timestamp.txt' expired on u'2014-09-01 01:54:37 UTC'.
+  File "/tmp/replay-with-tuf/local/lib/python2.7/site-packages/pip/commands/install.py", line 270, in run
+    sys.exit('TUF stopped the update due to an error:\n'+str(error))
+SystemExit: TUF stopped the update due to an error:
+Metadata expired on 2014-09-01 01:54:37 UTC.
 
 Storing complete log in /home/trishank/.pip/pip.log
 
