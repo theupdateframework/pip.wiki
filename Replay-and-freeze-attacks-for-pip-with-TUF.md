@@ -2,6 +2,8 @@ Set up the virtual environment:
 
 ```bash
 $ cd /tmp
+$ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1.tar.gz
+$ tar xvfz virtualenv-1.10.1.tar.gz
 $ python virtualenv-1.10.1/virtualenv.py --no-site-packages replay-with-tuf
 $ source replay-with-tuf/bin/activate
 $ pip install --upgrade https://github.com/theupdateframework/tuf/archive/demo2.zip
