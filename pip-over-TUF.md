@@ -2,7 +2,7 @@
 
 ## Set up virtualenv
 
-On GNU/Linux or Apple OS X:
+### GNU/Linux or Apple OS X
 ```bash
 $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1.tar.gz
 $ tar xvfz virtualenv-1.10.1.tar.gz
@@ -10,7 +10,7 @@ $ python virtualenv-1.10.1/virtualenv.py --no-site-packages pipovertuf
 $ source pipovertuf/bin/activate
 ```
 
-On Microsoft Windows:
+### Microsoft Windows
 ```bat
 :: Download virtualenv-1.10.1.tar.gz from https://pypi.python.org/pypi/virtualenv
 :: Extract virtualenv-1.10.1.tar.gz with http://www.haskell.org/haskellwiki/How_to_unpack_a_tar_file_in_windows
