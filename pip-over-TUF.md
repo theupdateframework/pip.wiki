@@ -2,24 +2,43 @@
 
 ## Set up virtualenv
 
+On GNU/Linux or Apple OS X:
 ```bash
-$ cd /tmp
 $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1.tar.gz
 $ tar xvfz virtualenv-1.10.1.tar.gz
 $ python virtualenv-1.10.1/virtualenv.py --no-site-packages pipovertuf
 $ source pipovertuf/bin/activate
 ```
 
+On Microsoft Windows:
+```bat
+:: Download virtualenv-1.10.1.tar.gz from https://pypi.python.org/pypi/virtualenv
+:: Extract virtualenv-1.10.1.tar.gz with http://www.haskell.org/haskellwiki/How_to_unpack_a_tar_file_in_windows
+> python virtualenv-1.10.1\virtualenv.py --no-site-packages pipovertuf
+> pipovertuf\Scripts\activate
+:: On PowerShell, you should read: http://www.virtualenv.org/en/latest/#activate-script
+:: On any shell, you should read: http://www.virtualenv.org/en/latest/#windows-notes
+```
+
 ## Install TUF and pip+TUF
 
+On GNU/Linux, Apple OS X or Microsoft Windows:
+```bash
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/develop.zip
+$ pip install --upgrade https://github.com/theupdateframework/pip/archive/tuf-master.zip
+```
+
+(Note that here we replace the virtualenv copy of pip with our modified version of pip.)
+
+### Build TUF
+
+On GNU/Linux:
 ```bash
 # This is for PyCrypto, which is now a dependency of TUF for portable cryptography.
 $ sudo apt-get install libgmp-dev python-dev
 $ pip install --upgrade https://github.com/theupdateframework/tuf/archive/develop.zip
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/tuf-master.zip
 ```
-
-(Note that here we replace the virtualenv copy of pip with our modified version of pip.)
 
 ## Test the TUF-enabled pip client
 
