@@ -30,16 +30,6 @@ $ pip install --upgrade https://github.com/theupdateframework/pip/archive/tuf-ma
 
 (Note that here we replace the virtualenv copy of pip with our modified version of pip.)
 
-### Build TUF
-
-On GNU/Linux:
-```bash
-# This is for PyCrypto, which is now a dependency of TUF for portable cryptography.
-$ sudo apt-get install libgmp-dev python-dev
-$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/develop.zip
-$ pip install --upgrade https://github.com/theupdateframework/pip/archive/tuf-master.zip
-```
-
 ## Test the TUF-enabled pip client
 
 ```bash
