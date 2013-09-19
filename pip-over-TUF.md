@@ -22,7 +22,6 @@ On Microsoft Windows:
 
 ## Install TUF and pip+TUF
 
-On GNU/Linux, Apple OS X or Microsoft Windows:
 ```bash
 $ pip install --upgrade https://github.com/theupdateframework/tuf/archive/develop.zip
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/tuf-master.zip
