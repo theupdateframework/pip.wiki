@@ -17,7 +17,7 @@ Suppose that FooBar 0.1 is actually ~8MB and the web server sends instead FooBar
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
-$ curl http://trishank.poly.edu/endless-data/tuf.interposition.json -o endless-data-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/endless-data/tuf.interposition.json -o endless-data-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install FooBar
 Downloading/unpacking FooBar
