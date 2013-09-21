@@ -13,7 +13,7 @@ $ source replay-without-tuf/bin/activate
 First, suppose the attackers on PyPI show you the current FooBar (0.2):
 
 ```bash
-$ pip install FooBar --index-url http://trishank.poly.edu/replay/repository.current/targets/simple/
+$ pip install FooBar --index-url http://mirror1.poly.edu/test-pip/replay/repository.current/targets/simple/
 Downloading/unpacking FooBar
   Downloading FooBar-0.2.tar.gz
   Running setup.py egg_info for package FooBar
@@ -27,7 +27,7 @@ Cleaning up...
 Now, when you try to upgrade FooBar, suppose the attackers on PyPI replay previous FooBar (0.1.):
 
 ```bash
-$ pip install FooBar --upgrade --index-url http://trishank.poly.edu/replay/repository.previous/targets/simple/
+$ pip install FooBar --upgrade --index-url http://mirror1.poly.edu/test-pip/replay/repository.previous/targets/simple/
 Requirement already up-to-date: FooBar in ./replay-without-tuf/lib/python2.7/site-packages
 Cleaning up...
 ```
@@ -38,7 +38,7 @@ Finally, when you try to upgrade FooBar, suppose the attackers on PyPI froze the
 # Fast-forward system clock to the future.
 $ sudo date --set="Sep 1 01:54:38 UTC 2014"
 
-$ pip install FooBar --upgrade --index-url http://trishank.poly.edu/replay/repository.current/targets/simple/
+$ pip install FooBar --upgrade --index-url http://mirror1.poly.edu/test-pip/replay/repository.current/targets/simple/
 Requirement already up-to-date: FooBar in ./replay-without-tuf/lib/python2.7/site-packages
 Cleaning up...
 
