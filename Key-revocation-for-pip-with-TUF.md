@@ -17,7 +17,7 @@ First, let us download the current FooBar package. Assume that the FooBar packag
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
-$ curl http://trishank.poly.edu/key-revocation/repository.previous/tuf.interposition.json -o key-revocation-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/key-revocation/repository.previous/tuf.interposition.json -o key-revocation-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install FooBar
 Downloading/unpacking FooBar
@@ -36,7 +36,7 @@ Now, suppose that the FooBar package developer has been compromised, but that he
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
-$ curl http://trishank.poly.edu/key-revocation/repository.current/tuf.interposition.json -o key-revocation-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/key-revocation/repository.current/tuf.interposition.json -o key-revocation-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install --upgrade FooBar
 Requirement already up-to-date: FooBar in ./key-revocation-with-tuf/lib/python2.7/site-packages
@@ -47,7 +47,7 @@ Sure enough, there is no new (benign) package, but we make note of the new key. 
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
-$ curl http://trishank.poly.edu/key-revocation/repository.next/tuf.interposition.json -o key-revocation-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/key-revocation/repository.next/tuf.interposition.json -o key-revocation-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install --upgrade FooBar
 Cleaning up...
@@ -59,7 +59,7 @@ Traceback (most recent call last):
     sys.exit('TUF stopped the update due to an error:\n'+str(error))
 SystemExit: TUF stopped the update due to an error:
 No working mirror was found:
-  trishank.poly.edu: targets/FooBar metadata has bad signature!
+  mirror1.poly.edu: targets/FooBar metadata has bad signature!
 
 Storing complete log in /home/trishank/.pip/pip.log
 ```
