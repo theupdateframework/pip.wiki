@@ -13,7 +13,7 @@ $ source pypi-compromise-without-tuf/bin/activate
 First, suppose that we introduce the FooBar package on PyPI-with-TUF by having the "unclaimed" targets sign for it. This means that the developers of FooBar have not yet "claimed" ownership (and thus responsibility) for the package, so PyPI will use an online key to sign for all "unclaimed" targets. (This key is online to allow for continuous release of "unclaimed" PyPI targets.) This is the lowest level of security for a package on PyPI-with-TUF: we will protect the package from being tampered by a mirror or a CDN, but we cannot protect it from being tampered by an attacker who has compromised PyPI.
 
 ```bash
-$ pip install FooBar --index-url http://trishank.poly.edu/pypi-compromise/repository.unclaimed.good/targets/simple/Downloading/unpacking FooBar
+$ pip install FooBar --index-url http://mirror1.poly.edu/test-pip/pypi-compromise/repository.unclaimed.good/targets/simple/Downloading/unpacking FooBar
   Downloading FooBar-0.1.tar.gz
   Running setup.py egg_info for package FooBar
     
@@ -28,8 +28,8 @@ Cleaning up...
 Let us see what happens when an attacker compromises PyPI and tampers with the FooBar package targets and signs for them with the online "unclaimed" targets role key:
 
 ```bash
-$ pip install --upgrade FooBar --index-url http://trishank.poly.edu/pypi-compromise/repository.unclaimed.bad/targets/simple/
-Downloading/unpacking FooBar from http://trishank.poly.edu/pypi-compromise/repository.unclaimed.bad/targets/packages/source/F/FooBar/FooBar-0.2.tar.gz#md5=10831baad99c6acbcd59103b1099d13c
+$ pip install --upgrade FooBar --index-url http://mirror1.poly.edu/test-pip/pypi-compromise/repository.unclaimed.bad/targets/simple/
+Downloading/unpacking FooBar from http://mirror1.poly.edu/test-pip/pypi-compromise/repository.unclaimed.bad/targets/packages/source/F/FooBar/FooBar-0.2.tar.gz#md5=10831baad99c6acbcd59103b1099d13c
   Downloading FooBar-0.2.tar.gz
   Running setup.py egg_info for package FooBar
     
@@ -49,8 +49,8 @@ In summary, the "unclaimed" targets role will allow for continuous release of Py
 Now, suppose that developers of the FooBar package register their signing keys (to sign for all FooBar targets) with PyPI-with-TUF. PyPI-with-TUF will then delegate all FooBar targets from the "recently-claimed" targets role to the FooBar targets role. If a target is available in both the "recently-claimed" and "unclaimed" targets roles, "recently-claimed" would be preferred over "unclaimed" to be responsible for the target:
 
 ```bash
-$ pip install --upgrade FooBar --index-url http://trishank.poly.edu/pypi-compromise/repository.recently-claimed.good/targets/simple/
-Downloading/unpacking FooBar from http://trishank.poly.edu/pypi-compromise/repository.recently-claimed.good/targets/packages/source/F/FooBar/FooBar-0.3.tar.gz#md5=eb534887d5d531c594715bd929c6c789
+$ pip install --upgrade FooBar --index-url http://mirror1.poly.edu/test-pip/pypi-compromise/repository.recently-claimed.good/targets/simple/
+Downloading/unpacking FooBar from http://mirror1.poly.edu/test-pip/pypi-compromise/repository.recently-claimed.good/targets/packages/source/F/FooBar/FooBar-0.3.tar.gz#md5=eb534887d5d531c594715bd929c6c789
   Downloading FooBar-0.3.tar.gz
   Running setup.py egg_info for package FooBar
     
@@ -68,8 +68,8 @@ Cleaning up...
 However, it is important to note that "recently-claimed" does not offer less or more security than "unclaimed". "recently-claimed" allows for the continuous release of PyPI packages for which their respective developers have registered their own package-signing keys; therefore, the signing key for "recently-claimed", too, must remain online. Here is an example of an attacker who has compromised PyPI and modifies the delegation of the FooBar package in "recently-claimed":
 
 ```bash
-$ pip install --upgrade FooBar --index-url http://trishank.poly.edu/pypi-compromise/repository.recently-claimed.bad/targets/simple/
-Downloading/unpacking FooBar from http://trishank.poly.edu/pypi-compromise/repository.recently-claimed.bad/targets/packages/source/F/FooBar/FooBar-0.4.tar.gz#md5=5d21b9feebf2118d3e0916cbfce22176
+$ pip install --upgrade FooBar --index-url http://mirror1.poly.edu/test-pip/pypi-compromise/repository.recently-claimed.bad/targets/simple/
+Downloading/unpacking FooBar from http://mirror1.poly.edu/test-pip/pypi-compromise/repository.recently-claimed.bad/targets/packages/source/F/FooBar/FooBar-0.4.tar.gz#md5=5d21b9feebf2118d3e0916cbfce22176
   Downloading FooBar-0.4.tar.gz
   Running setup.py egg_info for package FooBar
     
@@ -89,8 +89,8 @@ What is the point of "recently-claimed", then? It exists so that PyPI-with-TUF m
 Suppose that PyPI-with-TUF has promoted the FooBar package from "recently-claimed" to "claimed". If a target is available in the "claimed", "recently-claimed", and "unclaimed" targets roles, then "claimed" would be the most preferred role to be responsible for the target:
 
 ```bash
-$ pip install --upgrade FooBar --index-url http://trishank.poly.edu/pypi-compromise/repository.claimed.good/targets/simple/
-Downloading/unpacking FooBar from http://trishank.poly.edu/pypi-compromise/repository.claimed.good/targets/packages/source/F/FooBar/FooBar-0.5.tar.gz#md5=02ccbb78795c3671b7f3b856ec9a6951
+$ pip install --upgrade FooBar --index-url http://mirror1.poly.edu/test-pip/pypi-compromise/repository.claimed.good/targets/simple/
+Downloading/unpacking FooBar from http://mirror1.poly.edu/test-pip/pypi-compromise/repository.claimed.good/targets/packages/source/F/FooBar/FooBar-0.5.tar.gz#md5=02ccbb78795c3671b7f3b856ec9a6951
   Downloading FooBar-0.5.tar.gz
   Running setup.py egg_info for package FooBar
     
@@ -110,8 +110,8 @@ In this case, the pip-with-TUF user trusted PyPI to provide secure metadata abou
 Suppose that an attacker compromised PyPI and tampered with the TUF metadata for the FooBar package:
 
 ```bash
-$ pip install --upgrade FooBar --index-url http://trishank.poly.edu/pypi-compromise/repository.claimed.bad/targets/simple/
-Downloading/unpacking FooBar from http://trishank.poly.edu/pypi-compromise/repository.claimed.bad/targets/packages/source/F/FooBar/FooBar-0.6.tar.gz#md5=de819178b0c898756b6d1cc91bb24546
+$ pip install --upgrade FooBar --index-url http://mirror1.poly.edu/test-pip/pypi-compromise/repository.claimed.bad/targets/simple/
+Downloading/unpacking FooBar from http://mirror1.poly.edu/test-pip/pypi-compromise/repository.claimed.bad/targets/packages/source/F/FooBar/FooBar-0.6.tar.gz#md5=de819178b0c898756b6d1cc91bb24546
   Downloading FooBar-0.6.tar.gz
   Running setup.py egg_info for package FooBar
     
