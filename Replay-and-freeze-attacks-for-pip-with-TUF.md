@@ -59,7 +59,7 @@ Finally, when you try to upgrade FooBar, suppose the attackers on PyPI froze the
 
 ```bash
 # POINT TO CURRENT REPOSITORY STATE.
-$ curl http://mirror1.poly.edu/replay/repository.current/tuf.interposition.json -o replay-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/replay/repository.current/tuf.interposition.json -o replay-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 # Fast-forward system clock to the future.
 $ sudo date --set="Sep 1 01:54:38 UTC 2014"
