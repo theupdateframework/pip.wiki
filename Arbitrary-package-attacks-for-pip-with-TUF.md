@@ -17,7 +17,7 @@ First, suppose the attackers on PyPI tamper with the FooBar 0.1 package, and upd
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
-$ curl http://trishank.poly.edu/arbitrary-package/repository.current/tuf.interposition.json -o arbitrary-package-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/arbitrary-package/repository.current/tuf.interposition.json -o arbitrary-package-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install FooBar
 Downloading/unpacking FooBar
@@ -30,7 +30,7 @@ Traceback (most recent call last):
     sys.exit('TUF stopped the update due to an error:\n'+str(error))
 SystemExit: TUF stopped the update due to an error:
 No working mirror was found:
-  trishank.poly.edu: Observed hash (8f387cb0c77f560bfe140ed10edd989b93eededdafb4dec90bd2ce92e9f3587d) != expected hash (35b9732ec8c575104e5b9d34bf59323707addc2d25322220e0a9ae8bba5f054c)
+  mirror1.poly.edu: Observed hash (8f387cb0c77f560bfe140ed10edd989b93eededdafb4dec90bd2ce92e9f3587d) != expected hash (35b9732ec8c575104e5b9d34bf59323707addc2d25322220e0a9ae8bba5f054c)
 
 Storing complete log in /home/trishank/.pip/pip.log
 ```
@@ -39,7 +39,7 @@ Now, suppose the attackers on PyPI tamper with the FooBar 0.1 package, and updat
 
 ```bash
 # POINT TO UPDATED REPOSITORY WITH TAMPERED TUF METADATA.
-$ curl http://trishank.poly.edu/arbitrary-package/repository.next/tuf.interposition.json -o arbitrary-package-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/arbitrary-package/repository.next/tuf.interposition.json -o arbitrary-package-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install FooBar
 Downloading/unpacking FooBar
@@ -52,7 +52,7 @@ Traceback (most recent call last):
     sys.exit('TUF stopped the update due to an error:\n'+str(error))
 SystemExit: TUF stopped the update due to an error:
 No working mirror was found:
-  trishank.poly.edu: targets metadata has bad signature!
+  mirror1.poly.edu: targets metadata has bad signature!
 
 Storing complete log in /home/trishank/.pip/pip.log
 ```
