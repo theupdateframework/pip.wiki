@@ -17,7 +17,7 @@ First, suppose that we introduce the FooBar package on PyPI-with-TUF by having t
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
-$ curl http://trishank.poly.edu/pypi-compromise/repository.unclaimed.good/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/pypi-compromise/repository.unclaimed.good/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install FooBar
 Downloading/unpacking FooBar
@@ -36,7 +36,7 @@ Let us see what happens when an attacker compromises PyPI and tampers with the F
 
 ```bash
 # POINT TO REPOSITORY WITH TAMPERED TARGETS AND TUF METADATA.
-$ curl http://trishank.poly.edu/pypi-compromise/repository.unclaimed.bad/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/pypi-compromise/repository.unclaimed.bad/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install --upgrade FooBar
 Downloading/unpacking FooBar from https://pypi.python.org/packages/source/F/FooBar/FooBar-0.2.tar.gz#md5=10831baad99c6acbcd59103b1099d13c
@@ -60,7 +60,7 @@ Now, suppose that developers of the FooBar package register their signing keys (
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
-$ curl http://trishank.poly.edu/pypi-compromise/repository.recently-claimed.good/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/pypi-compromise/repository.recently-claimed.good/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install --upgrade FooBar
 Downloading/unpacking FooBar from https://pypi.python.org/packages/source/F/FooBar/FooBar-0.3.tar.gz#md5=eb534887d5d531c594715bd929c6c789
@@ -82,7 +82,7 @@ However, it is important to note that "recently-claimed" does not offer less or 
 
 ```bash
 # POINT TO REPOSITORY WITH TAMPERED TARGETS AND TUF METADATA.
-$ curl http://trishank.poly.edu/pypi-compromise/repository.recently-claimed.bad/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/pypi-compromise/repository.recently-claimed.bad/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install --upgrade FooBar
 Downloading/unpacking FooBar from https://pypi.python.org/packages/source/F/FooBar/FooBar-0.4.tar.gz#md5=5d21b9feebf2118d3e0916cbfce22176
@@ -106,7 +106,7 @@ Suppose that PyPI-with-TUF has promoted the FooBar package from "recently-claime
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
-$ curl http://trishank.poly.edu/pypi-compromise/repository.claimed.good/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/pypi-compromise/repository.claimed.good/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install --upgrade FooBar
 Downloading/unpacking FooBar from https://pypi.python.org/packages/source/F/FooBar/FooBar-0.5.tar.gz#md5=02ccbb78795c3671b7f3b856ec9a6951
@@ -130,7 +130,7 @@ Up to now, the story has looked similar for the case where the [user uses pip wi
 
 ```bash
 # POINT TO REPOSITORY WITH TAMPERED TARGETS AND TUF METADATA.
-$ curl http://trishank.poly.edu/pypi-compromise/repository.claimed.bad/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/pypi-compromise/repository.claimed.bad/tuf.interposition.json -o pypi-compromise-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ pip install --upgrade FooBar
 Downloading/unpacking FooBar
@@ -143,7 +143,7 @@ Traceback (most recent call last):
     sys.exit('TUF stopped the update due to an error:\n'+str(error))
 SystemExit: TUF stopped the update due to an error:
 No working mirror was found:
-  trishank.poly.edu: targets/claimed/FooBar metadata has bad signature!
+  mirror1.poly.edu: targets/claimed/FooBar metadata has bad signature!
 
 Storing complete log in /home/trishank/.pip/pip.log
 ```
