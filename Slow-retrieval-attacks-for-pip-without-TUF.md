@@ -13,7 +13,7 @@ $ source slow-retrieval-without-tuf/bin/activate
 Suppose that FooBar 0.1 is ~8MB and the web server responds at about 4KB/s (after the first few hundred bytes):
 
 ```bash
-$ time pip install FooBar --index-url http://trishank.poly.edu/slow-retrieval/targets/simple/
+$ time pip install FooBar --index-url http://mirror1.poly.edu/test-pip/slow-retrieval/targets/simple/
 Downloading/unpacking FooBar
   Downloading FooBar-0.1.tar.gz (8.4MB): 8.4MB downloaded
   Running setup.py egg_info for package FooBar
