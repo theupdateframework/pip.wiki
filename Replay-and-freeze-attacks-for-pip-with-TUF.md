@@ -17,7 +17,7 @@ First, suppose the attackers on PyPI show you the current FooBar (0.2):
 
 ```bash
 # POINT TO CURRENT REPOSITORY STATE.
-$ curl http://trishank.poly.edu/replay/repository.current/tuf.interposition.json -o replay-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/replay/repository.current/tuf.interposition.json -o replay-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 # INSTALL LATEST FooBar (0.2).
 $ pip install FooBar
@@ -37,7 +37,7 @@ Now, when you try to upgrade FooBar, suppose the attackers on PyPI replay previo
 
 ```bash
 # POINT TO PREVIOUS REPOSITORY STATE.
-$ curl http://trishank.poly.edu/replay/repository.previous/tuf.interposition.json -o replay-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/replay/repository.previous/tuf.interposition.json -o replay-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 # ATTACKER HAS DOWNGRADED FooBar (0.1) WITH PREVIOUS, VALID METADATA. PIP WITH TUF CATCHES REPLAY.
 $ pip install --upgrade FooBar
@@ -50,7 +50,7 @@ Traceback (most recent call last):
     sys.exit('TUF stopped the update due to an error:\n'+str(error))
 SystemExit: TUF stopped the update due to an error:
 No working mirror was found:
-  trishank.poly.edu: Downloaded timestamp is older (1) than the version currently installed (2).
+  mirror1.poly.edu: Downloaded timestamp is older (1) than the version currently installed (2).
 
 Storing complete log in /home/trishank/.pip/pip.log
 ```
@@ -59,7 +59,7 @@ Finally, when you try to upgrade FooBar, suppose the attackers on PyPI froze the
 
 ```bash
 # POINT TO CURRENT REPOSITORY STATE.
-$ curl http://trishank.poly.edu/replay/repository.current/tuf.interposition.json -o replay-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/replay/repository.current/tuf.interposition.json -o replay-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 # Fast-forward system clock to the future.
 $ sudo date --set="Sep 1 01:54:38 UTC 2014"
