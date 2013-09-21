@@ -23,7 +23,8 @@ $ source pipovertuf/bin/activate
 ## Install TUF and pip+TUF
 
 ```bash
-$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/develop.zip
+$ sudo apt-get install python-dev libgmp-dev
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/v0.7.5.zip
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/tuf-master.zip
 ```
 
