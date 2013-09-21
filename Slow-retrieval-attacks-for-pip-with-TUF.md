@@ -17,7 +17,7 @@ Suppose that FooBar 0.1 is ~8MB and the web server responds at about 4KB/s (afte
 
 ```bash
 # POINT TO REPOSITORY WITH INTACT TUF METADATA.
-$ curl http://trishank.poly.edu/slow-retrieval/tuf.interposition.json -o slow-retrieval-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
+$ curl http://mirror1.poly.edu/test-pip/slow-retrieval/tuf.interposition.json -o slow-retrieval-with-tuf/local/lib/python2.7/site-packages/pip/tuf.interposition.json
 
 $ time pip install FooBar
 Downloading/unpacking FooBar
@@ -30,7 +30,7 @@ Traceback (most recent call last):
     sys.exit('TUF stopped the update due to an error:\n'+str(error))
 SystemExit: TUF stopped the update due to an error:
 No working mirror was found:
-  trishank.poly.edu: Average download speed: 7943.72791266 bytes/second
+  mirror1.poly.edu: Average download speed: 7943.72791266 bytes/second
 
 Storing complete log in /home/trishank/.pip/pip.log
 
