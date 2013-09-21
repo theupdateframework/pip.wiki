@@ -13,7 +13,7 @@ $ source arbitrary-package-without-tuf/bin/activate
 First, suppose the attackers on PyPI tamper with the FooBar 0.1 package, and update the FooBar simple index with the correct hash of the tampered package:
 
 ```bash
-$ pip install FooBar --index-url http://trishank.poly.edu/arbitrary-package/repository.current/targets/simple/
+$ pip install FooBar --index-url http://mirror1.poly.edu/test-pip/arbitrary-package/repository.current/targets/simple/
 Downloading/unpacking FooBar
   Downloading FooBar-0.1.tar.gz
   Running setup.py egg_info for package FooBar
