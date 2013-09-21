@@ -8,7 +8,8 @@ $ curl -O https://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.10.1
 $ tar xvfz virtualenv-1.10.1.tar.gz
 $ python virtualenv-1.10.1/virtualenv.py --no-site-packages replay-with-tuf
 $ source replay-with-tuf/bin/activate
-$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/develop.zip
+$ sudo apt-get install python-dev libgmp-dev
+$ pip install --upgrade https://github.com/theupdateframework/tuf/archive/v0.7.5.zip
 $ pip install --upgrade https://github.com/theupdateframework/pip/archive/trishank.poly.edu.zip
 ```
 
