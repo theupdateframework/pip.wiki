@@ -10,6 +10,7 @@
 * In Mar 2012, [GitHub was exploited to allow unauthorized access to repositories](https://github.com/blog/1068-public-key-security-vulnerability-and-mitigation).
 * In Feb 2012, [the Horde project discovered remote execution backdoors introduced in their software after an intrusion](http://dev.horde.org/h/jonah/stories/view.php?channel_id=1&id=155).
 * In Aug 2011, [kernel.org announced that the main kernel.org server was compromised by an unknown intruder](http://www.linuxfoundation.org/news-media/blogs/browse/2011/08/cracking-kernelorg).
+  * In Sep 2013, [there remain open questions about the attack](http://arstechnica.com/security/2013/09/who-rooted-kernel-org-servers-two-years-ago-how-did-it-happen-and-why/).
 * In Jun 2011, [intruders committed malicious code to the WordPress.org plugin repository](http://wordpress.org/news/2011/06/passwords-reset/).
 * In Mar 2011, [the wiki.php.net box was compromised and the attackers were able to collect wiki account credentials](http://www.php.net/archive/2011.php#id2011-03-19-1).
 * In Jan 2011, [the Fedora project announced a security intrusion in its infrastructure](https://lists.fedoraproject.org/pipermail/announce/2011-January/002911.html).
