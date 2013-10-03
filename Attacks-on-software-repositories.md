@@ -1,3 +1,4 @@
+* In Oct 2012, [Adobe discovered illegal access of customer information as well as source code for numerous products.](http://blogs.adobe.com/conversations/2013/10/important-customer-security-announcement.html).
 * In Jul 2013, [Ubuntu Forums was compromised and yielded the usernames, email addresses, and salted and hashed passwords of 1.82 million users](http://blog.canonical.com/2013/07/30/ubuntu-forums-are-back-up-and-a-post-mortem/).
 * In Jun 2013, [the Opera infrastructure was attacked and a signing certificate was used to sign malware](http://my.opera.com/securitygroup/blog/2013/06/26/opera-infrastructure-attack).
 * In Jan 2013, [RubyGems.org was hit with a rogue code execution vulnerability](http://blog.rubygems.org/2013/01/31/data-verification.html).
