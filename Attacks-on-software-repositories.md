@@ -1,4 +1,4 @@
-* In Oct 2013, [a file modification on php.net appears to have triggered a false positive for malware](http://php.net/archive/2013.php#id2013-10-24-1).
+* In Oct 2013, [the php.net infrastructure was compromised; malware was served through web site and private key of SSL certificate may have been accessed](http://php.net/archive/2013.php#id2013-10-24-2).
 * In Oct 2013, [Adobe discovered illegal access of customer information as well as source code for numerous products.](http://blogs.adobe.com/conversations/2013/10/important-customer-security-announcement.html).
 * In Jul 2013, [Ubuntu Forums was compromised and yielded the usernames, email addresses, and salted and hashed passwords of 1.82 million users](http://blog.canonical.com/2013/07/30/ubuntu-forums-are-back-up-and-a-post-mortem/).
 * In Jun 2013, [the Opera infrastructure was attacked and a signing certificate was used to sign malware](http://my.opera.com/securitygroup/blog/2013/06/26/opera-infrastructure-attack).
