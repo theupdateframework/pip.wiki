@@ -1,3 +1,4 @@
+* In Nov 2016, [WordPress was found to be vulnerable to a repository compromise](https://www.wordfence.com/blog/2016/11/hacking-27-web-via-wordpress-auto-update/).
 * In Feb 2014, [the Cyanogenmod updater is found to be vulnerable against MitM attacks](https://kyhwana.org/blog/2014/02/17/cyanogenmods-updater-vulnerable-to-mitm-attack/).
 * In Oct 2013, [the php.net infrastructure was compromised; malware was served through web site and private key of SSL certificate may have been accessed](http://php.net/archive/2013.php#id2013-10-24-2).
 * In Oct 2013, [Adobe discovered illegal access of customer information as well as source code for numerous products.](http://blogs.adobe.com/conversations/2013/10/important-customer-security-announcement.html).
